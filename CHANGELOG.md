@@ -1,3 +1,7 @@
+## v1.4.7
+
+- Added cabal member name tooltip on hover.
+
 ## v1.4.6
 
 - Added "Members" section to cabal sheets.
