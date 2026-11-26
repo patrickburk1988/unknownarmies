@@ -42,7 +42,7 @@ export class UACabalSheet extends UABaseActorSheet
     async getData (options) {
         const data = await super.getData(options);
         data.optionsObjectiveScale = this.actor.system.schema.fields.objective.fields.scale.choices;
-        data.members = game.actors.filter(actor => actor.type === "character" && actor.system.cabal === this.actor.uuid && actor.testUserPermission(game.user, "LIMITED")).sort((a, b) => a.name.localeCompare(b.name)); // HACK
+        data.members = game.actors.filter(actor => actor.type === "character" && actor.system.cabal === this.actor.uuid && actor.testUserPermission(game.user, "LIMITED")).sort((a, b) => (a.system.isDead - b.system.isDead) || a.name.localeCompare(b.name)); // HACK
         return data;
     }
 

@@ -218,6 +218,7 @@ export class UACharacterData extends foundry.abstract.TypeDataModel
         this.isBurnedOut = totalHardenedNotches >= UACharacterData.burnedOutThreshold;
         const suffered = this.wounds.suffered;
         const woundsRatio = suffered === 0 ? 0 : suffered / this.wounds.threshold;
+        this.isDead = woundsRatio >= 1;
         this.wounds.severity = UACharacterData.woundSeverities.find(severity => woundsRatio >= severity.ratio)?.label ?? "";
     }
 }

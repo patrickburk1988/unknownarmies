@@ -9,8 +9,8 @@
     }],
     "url": "https://github.com/patrickburk1988/unknownarmies",
     "manifest": "https://raw.githubusercontent.com/patrickburk1988/unknownarmies/main/system.json",
-    "download": "https://github.com/patrickburk1988/unknownarmies/releases/download/v1.4.6/unknownarmies.zip",
-    "version": "1.4.6",
+    "download": "https://github.com/patrickburk1988/unknownarmies/releases/download/v1.4.7/unknownarmies.zip",
+    "version": "1.4.7",
     "compatibility": {
         "minimum": 13,
         "verified": "14.370"

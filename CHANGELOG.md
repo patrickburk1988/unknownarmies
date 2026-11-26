@@ -1,6 +1,7 @@
 ## v1.4.7
 
 - Added cabal member name tooltip on hover.
+- Sorted dead cabal members after living ones.
 
 ## v1.4.6
 
