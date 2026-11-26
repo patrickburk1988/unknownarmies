@@ -180,6 +180,12 @@
     text-overflow:ellipsis;
 }
 
+.sheet .item.item--card{
+    --ua-MANAGE-BORDER-BOTTOM:1px;
+    --ua-MANAGE-BORDER-RADIUS:0 0 0 5px;
+    --ua-MANAGE-POSITION:absolute;
+}
+
 .sheet .number-input,.sheet .text-input.text-input--pseudo-number{
     font-size:21px;
     max-width:55px;
@@ -347,7 +353,15 @@
     padding:0;
     width:auto;
 }
-.sheet .button.button--image:not(:disabled):hover{
+.sheet .button.button--image:after{
+    content:"";
+    inset:0;
+    outline:0 solid transparent;
+    outline-offset:inherit;
+    position:absolute;
+    transition:inherit;
+}
+.sheet .button.button--image:not(:disabled):hover:after{
     outline:5px solid #dfff00;
 }
 .sheet .button.button--manage{
@@ -611,9 +625,6 @@
     z-index:-1;
 }
 .sheet .item.item--card{
-    --ua-MANAGE-BORDER-BOTTOM:1px;
-    --ua-MANAGE-BORDER-RADIUS:0 0 0 5px;
-    --ua-MANAGE-POSITION:absolute;
     padding:20px;
 }
 .sheet .items{
@@ -690,9 +701,21 @@
     white-space:normal;
 }
 .sheet .member{
+    --ua-MEMBER-IMAGE-FILTER:none;
     max-width:176px;
     min-width:176px;
     position:relative;
+}
+.sheet .member__dead-indicator{
+    bottom:8px;
+    color:#fbfbfb;
+    font-size:15px;
+    position:absolute;
+    right:8px;
+    text-shadow:0 0 5px #0c0d0f;
+}
+.sheet .member__image{
+    filter:var(--ua-MEMBER-IMAGE-FILTER);
 }
 .sheet .member__name{
     margin:5px 0 -2.5px;
@@ -700,6 +723,9 @@
     text-align:center;
     text-overflow:ellipsis;
     text-wrap:nowrap;
+}
+.sheet .member.member--dead{
+    --ua-MEMBER-IMAGE-FILTER:grayscale(1);
 }
 .sheet .number-input{
     height:32px;

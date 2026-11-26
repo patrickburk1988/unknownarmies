@@ -26,6 +26,7 @@
         </div>
         <nav class="sheet__navigation">
             <button class="button button--navigate" data-tab="main">{{localize 'UA.Main'}}</button>
+            {{!-- <button class="button button--navigate" data-tab="roster">{{localize 'UA.Roster'}}</button> --}}
             <button class="button button--navigate" data-tab="items">{{localize 'UA.Items'}}</button>
             <button class="button button--navigate" data-tab="notes">{{localize 'UA.Notes'}}</button>
             <button class="button button--navigate" data-tab="options">{{localize 'UA.Options'}}</button>
@@ -66,10 +67,10 @@
                 <h2 class="heading">{{localize 'UA.Members'}}:</h2>
                 <div class="items items--members">
                     <ul class="items__list items__list--horizontal">{{#each members as |member memberId|}}
-                        <li class="item item--card member" data-actor-uuid="{{member.uuid}}">
+                        <li class="item item--card member{{#if member.system.isDead}} member--dead{{/if}}" data-actor-uuid="{{member.uuid}}">
                             <button class="button button--manage item__button item__button--manage" data-action="manage-character"><i class="fas fa-ellipsis"></i></button>
                             <figure class="portrait">
-                                <button class="button button--image" data-action="open-actor"><img class="portrait__image" src="{{member.img}}" alt="{{member.name}} portrait"></button>{{!-- //TODO disable? --}}
+                                <button class="button button--image" data-action="open-actor"><img class="portrait__image member__image" src="{{member.img}}" alt="{{member.name}} portrait">{{#if member.system.isDead}}<i class="fas fa-skull member__dead-indicator"></i>{{/if}}</button>{{!-- //TODO disable? --}}
                             </figure>
                             <p class="member__name" title="{{member.name}}">{{member.name}}</p>
                         </li>{{/each}}
@@ -77,6 +78,33 @@
                 </div>
             </section>
         </div>
+        {{!-- <div class="tab" data-tab="roster">
+            <section class="tab__section">
+                <h2 class="heading">{{localize 'UA.Roster'}}:</h2>
+                <div class="items items--roster">
+                    <div class="items__row items__row--header">
+                        <span></span>
+                        <div class="items__column">{{localize 'UA.Member'}}</div>
+                        <div class="items__column">{{localize 'UA.Concept'}}</div>
+                        <div class="items__column">{{localize 'UA.Wounds'}}</div>
+                        <div class="items__column">{{localize 'UA.ShockGauge'}}</div>
+                        <span></span>
+                    </div>
+                    <div class="items__list-wrapper">
+                        <ul class="items__list">{{#each members as |member memberId|}}
+                            <li class="item item--tall items__row"> //MAYBE memberid
+                                <img src="{{member.img}}" alt="{{member.name}} portrait">
+                                <div class="items__column">{{member.name}}</div>
+                                <div class="items__column">{{member.system.concept}}</div>
+                                <div class="items__column">{{member.system.wounds.suffered}}/{{member.system.wounds.threshold}}</div>
+                                <div class="items__column">{{member.system.shockGauge.helplessness.notches.hardened}} {{member.system.shockGauge.isolation.notches.hardened}} {{member.system.shockGauge.self.notches.hardened}} {{member.system.shockGauge.unnatural.notches.hardened}} {{member.system.shockGauge.violence.notches.hardened}}</div>
+                                <button class="button button--manage item__button item__button--manage" data-action="manage-item"><i class="fas fa-ellipsis"></i></button> //FIX
+                            </li>{{/each}}
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div> --}}
         <div class="tab tab--2-columns" data-tab="items">
             <section class="tab__section">
                 <h2 class="heading">{{localize 'UA.Artifacts'}}:</h2>
