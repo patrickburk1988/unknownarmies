@@ -531,6 +531,20 @@
     margin:0;
     text-align:center;
 }
+.sheet .hidden-indicator{
+    align-items:center;
+    background-color:color-mix(in srgb, var(--ua-COLOR-ACCENT-DARK) 50%, #fbfbfb);
+    -webkit-clip-path:circle(50%);
+            clip-path:circle(50%);
+    display:inline-flex;
+    font-size:8px;
+    height:16px;
+    justify-content:center;
+    margin-left:-8px;
+    margin-top:-2px;
+    position:absolute;
+    width:16px;
+}
 .sheet .identity{
     --ua-HEADER-COLUMNS:1fr auto auto 1fr;
 }

@@ -22,6 +22,9 @@ export class UAArtifactData extends foundry.abstract.TypeDataModel
             ...EffectField(),
             ...NotesFields(),
             ...OptionsFields({
+                hidePower: new BooleanField(
+                    //FORNOW hint?: string; label?: string; placeholder?: string; validate?: DataFieldValidator; validationError?: string; initial?: any; 
+                ),
                 hideCharges: new BooleanField(
                     //FORNOW hint?: string; label?: string; placeholder?: string; validate?: DataFieldValidator; validationError?: string; initial?: any; 
                 )

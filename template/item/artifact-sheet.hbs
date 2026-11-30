@@ -7,19 +7,27 @@
             </figure>
             <section class="sheet__basics-section sheet__basics-section--name">
                 <label class="label" for="{{item.id}}-name">{{localize 'UA.Name'}}:</label>
-                <input type="text" id="{{item.id}}-name" class="sheet__name text-input text-input--large" name="name" value="{{item.name}}" data-dtype="String" required>
+                <div class="sheet__name">
+                    <input type="text" id="{{item.id}}-name" class="text-input text-input--large" {{#if (or (isGM) (not item.system.options.hideName))}}name="name" {{/if}}value="{{#if (or (isGM) (not item.system.options.hideName))}}{{item.name}}{{else}}&quest;{{/if}}" data-dtype="String" {{disabled (and (not (isGM)) item.system.options.hideName)}} required>{{#if (and (isGM) item.system.options.hideName)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
+                </div>
                 <label class="label" for="{{item.id}}-power">{{localize 'UA.Power'}}:</label>
-                <div class="select">
-                    <select id="{{item.id}}-power" class="select__inner" name="system.power">{{selectOptions optionsPower selected=item.system.power localize=true blank=""}}</select>
+                <div>
+                    <div class="select">
+                        <select id="{{item.id}}-power" class="select__inner" {{#if (or (isGM) (not item.system.options.hidePower))}}name="system.power"{{else}}disabled{{/if}}>{{#if (or (isGM) (not item.system.options.hidePower))}}{{selectOptions optionsPower selected=item.system.power localize=true blank=""}}{{else}}<option class="option" selected>&quest;</option>{{selectOptions optionsPower localize=true blank=""}}{{/if}}</select>
+                    </div>{{#if (and (isGM) item.system.options.hidePower)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
                 </div>
                 <span></span>{{#if (or (isGM) (not item.system.options.hideCharges))}}
                 <label class="label" for="{{item.id}}-eternal">{{localize 'UA.Eternal'}}:</label>
-                <input type="checkbox" id="{{item.id}}-eternal" class="checkbox-input" name="system.charges.isEternal" data-dtype="Boolean" {{checked item.system.charges.isEternal}}>{{else}}
+                <div>
+                    <input type="checkbox" id="{{item.id}}-eternal" class="checkbox-input" name="system.charges.isEternal" data-dtype="Boolean" {{checked item.system.charges.isEternal}}>{{#if (and (isGM) item.system.options.hideCharges)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
+                </div>{{else}}
                 <span></span>
                 <span></span>{{/if}}
                 <span></span>
                 <label class="label" for="{{item.id}}-charges">{{localize 'UA.Charges'}}:</label>
-                {{#if (or item.system.charges.isEternal (and (not isGM) item.system.options.hideCharges))}}<input type="text" class="text-input text-input--pseudo-number" value="{{#if (and (not isGM) item.system.options.hideCharges)}}&quest;{{else}}&infin;{{/if}}" data-dtype="String" disabled>{{else}}<input type="number" id="{{item.id}}-charges" class="number-input" name="system.charges.amount" value="{{item.system.charges.amount}}" min="0" data-dtype="Number">{{/if}}
+                <div>
+                    {{#if (or item.system.charges.isEternal (and (not (isGM)) item.system.options.hideCharges))}}<input type="text" class="text-input text-input--pseudo-number" value="{{#if (and (not (isGM)) item.system.options.hideCharges)}}&quest;{{else}}&infin;{{/if}}" data-dtype="String" disabled>{{else}}<input type="number" id="{{item.id}}-charges" class="number-input" name="system.charges.amount" value="{{item.system.charges.amount}}" min="0" data-dtype="Number">{{/if}}{{#if (and (isGM) item.system.options.hideCharges)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
+                </div>
             </section>
         </div>
         <nav class="sheet__navigation">
@@ -57,6 +65,10 @@
             <section class="tab__section">
                 <h2 class="heading">{{localize 'UA.GMOptions'}}:</h2>
                 <div style="align-items: center; height: fit-content; gap: 5px; display: grid; grid-template-columns: auto auto; width: fit-content; margin: 0 auto;">{{!-- //FIX --}}
+                    <input type="checkbox" class="checkbox-input" name="system.options.hideName" data-dtype="Boolean" {{checked item.system.options.hideName}}>{{!-- //FIX --}}
+                    <p style="text-align: center;">{{localize 'UA.HideName'}}</p>{{!-- //FIX --}}
+                    <input type="checkbox" class="checkbox-input" name="system.options.hidePower" data-dtype="Boolean" {{checked item.system.options.hidePower}}>{{!-- //FIX --}}
+                    <p style="text-align: center;">{{localize 'UA.HidePower'}}</p>{{!-- //FIX --}}
                     <input type="checkbox" class="checkbox-input" name="system.options.hideCharges" data-dtype="Boolean" {{checked item.system.options.hideCharges}}>{{!-- //FIX --}}
                     <p style="text-align: center;">{{localize 'UA.HideCharges'}}</p>{{!-- //FIX --}}
                 </div>
