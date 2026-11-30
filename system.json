@@ -9,14 +9,14 @@
     }],
     "url": "https://github.com/patrickburk1988/unknownarmies",
     "manifest": "https://raw.githubusercontent.com/patrickburk1988/unknownarmies/main/system.json",
-    "download": "https://github.com/patrickburk1988/unknownarmies/releases/download/v1.4.7/unknownarmies.zip",
+    "readme": "https://raw.githubusercontent.com/patrickburk1988/unknownarmies/main/README.md",
+    "changelog": "https://github.com/patrickburk1988/unknownarmies/blob/main/CHANGELOG.md",
+    "bugs": "https://github.com/patrickburk1988/unknownarmies/issues",
     "version": "1.4.7",
+    "download": "https://github.com/patrickburk1988/unknownarmies/releases/download/v1.4.7/unknownarmies.zip",
     "compatibility": {
         "minimum": 13,
         "verified": "14.370"
-    },
-    "grid": {
-        "units": "ft"
     },
     "documentTypes": {
         "Actor": {
@@ -35,9 +35,9 @@
     "esmodules": [
         "module/unknown-armies.mjs"
     ],
-    "styles": [
-        "style/unknown-armies.css"
-    ],
+    "styles": [{
+        "src": "style/unknown-armies.css"
+    }],
     "languages": [
         {
             "lang": "en",
@@ -55,6 +55,10 @@
             "path": "language/ru.json"
         }
     ],
+    "grid": {
+        "distance": 5,
+        "units": "ft"
+    },
     "background": "systems/unknownarmies/image/system-background.webp",
     "media": [{
         "type": "cover",

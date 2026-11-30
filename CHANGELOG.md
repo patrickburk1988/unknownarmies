@@ -5,6 +5,7 @@
 - Added filter and icon for dead cabal members.
 - Sorted dead cabal members after living ones.
 - Standardized opacity/color of disabled elements.
+- Added grid distance, readme, changelog, and bugs to manifest.
 
 ## v1.4.6
 
