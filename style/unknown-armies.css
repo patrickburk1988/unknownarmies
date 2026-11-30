@@ -103,14 +103,17 @@
     border-color:color-mix(in srgb, color-mix(in srgb, var(--ua-COLOR-ACCENT-DARK), #fbfbfb) 35%, transparent);
     box-shadow:0 0 4px color-mix(in srgb, var(--ua-COLOR-ACCENT-DARK) 75%, transparent);
 }
+.sheet .number-input:disabled,.sheet .select__inner:disabled,.sheet .text-input:disabled{
+    color:color-mix(in srgb, #0c0d0f, transparent);
+}
+.sheet .button:disabled,.sheet .checkbox-input:disabled,.sheet .radio-input:disabled{
+    opacity:.5;
+}
 
 .sheet .button,.sheet .checkbox-input,.sheet .number-input,.sheet .radio-input,.sheet .select__inner,.sheet .text-input{
     outline:0 solid transparent;
     outline-offset:-4px;
     transition:all .3s;
-}
-.sheet .button:disabled,.sheet .checkbox-input:disabled,.sheet .number-input:disabled,.sheet .radio-input:disabled,.sheet .select__inner:disabled,.sheet .text-input:disabled{
-    opacity:.5;
 }
 .sheet .button:focus,.sheet .checkbox-input:focus,.sheet .number-input:focus,.sheet .radio-input:focus,.sheet .select__inner:focus,.sheet .text-input:focus{
     box-shadow:none;
@@ -282,7 +285,6 @@
     margin:0 5px;
 }
 .sheet .sheet__name{
-    font-family:inherit;
     grid-column:var(--ua-SHEET-NAME-COLUMN);
 }
 .sheet .sheet__navigation{
@@ -458,10 +460,11 @@
     --ua-CHECKBOX-OPACITY:0;
     --ua-CHECKBOX-TRANSFORM:scale(0);
     align-items:center;
-    display:flex;
+    display:inline-flex;
     height:20px;
     justify-content:center;
     margin:0;
+    vertical-align:middle;
     width:20px;
 }
 .sheet .checkbox-input:after{
@@ -874,11 +877,13 @@
     grid-template-columns:auto 1fr auto;
 }
 .sheet .select{
+    display:inline-flex;
     font-size:15px;
     height:32px;
     min-width:55px;
     overflow:hidden;
     position:relative;
+    vertical-align:middle;
 }
 .sheet .select:after{
     content:"▾";
@@ -1012,8 +1017,8 @@
     padding:3px 8px;
     width:100%;
 }
-.sheet .text-input.text-input--pseudo-number:disabled{
-    opacity:1;
+.sheet .text-input.text-input--large{
+    font-family:inherit;
 }
 .sheet .window-content{
     background-color:#010109;

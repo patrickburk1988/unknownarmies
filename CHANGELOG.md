@@ -3,6 +3,7 @@
 - Added cabal member name tooltip on hover.
 - Added filter and icon for dead cabal members.
 - Sorted dead cabal members after living ones.
+- Standardized opacity/color of disabled elements.
 
 ## v1.4.6
 
