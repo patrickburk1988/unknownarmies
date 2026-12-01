@@ -57,20 +57,25 @@
                 {{editor enrichedPrivateNotes target="system.notes.private" engine="prosemirror" button=true}}
             </section>
         </div>
-        <div class="tab" data-tab="options">
+        <div class="tab{{#if (isGM)}} tab--2-columns{{/if}}" data-tab="options">
             <section class="tab__section">
                 <h2 class="heading">{{localize 'UA.GeneralOptions'}}:</h2>
                 <p style="text-align: center">Coming soon.</p>{{!-- //FIX --}}
             </section>{{#if (isGM)}}
             <section class="tab__section">
                 <h2 class="heading">{{localize 'UA.GMOptions'}}:</h2>
-                <div style="align-items: center; height: fit-content; gap: 5px; display: grid; grid-template-columns: auto auto; width: fit-content; margin: 0 auto;">{{!-- //FIX --}}
-                    <input type="checkbox" class="checkbox-input" name="system.options.hideName" data-dtype="Boolean" {{checked item.system.options.hideName}}>{{!-- //FIX --}}
-                    <p style="text-align: center;">{{localize 'UA.HideName'}}</p>{{!-- //FIX --}}
-                    <input type="checkbox" class="checkbox-input" name="system.options.hidePower" data-dtype="Boolean" {{checked item.system.options.hidePower}}>{{!-- //FIX --}}
-                    <p style="text-align: center;">{{localize 'UA.HidePower'}}</p>{{!-- //FIX --}}
-                    <input type="checkbox" class="checkbox-input" name="system.options.hideCharges" data-dtype="Boolean" {{checked item.system.options.hideCharges}}>{{!-- //FIX --}}
-                    <p style="text-align: center;">{{localize 'UA.HideCharges'}}</p>{{!-- //FIX --}}
+                <div class="items items--options">
+                    <div class="items__list-wrapper">
+                        <ul class="items__list">
+                            <li class="items__row option">
+                                <input type="checkbox" id="{{item.id}}-hide-name" class="checkbox-input option__checkbox" name="system.options.hideName" data-dtype="Boolean" {{checked item.system.options.hideName}}>
+                                <div>
+                                    <label class="option__name" for="{{item.id}}-hide-name">{{localize 'UA.HideName'}}</label>
+                                    <p>{{localize 'UA.HideArtifactName_Details'}}</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </section>{{/if}}
         </div>

@@ -54,7 +54,7 @@ export const UABaseSheet = (BaseSheet) => class extends BaseSheet
         };
         document.addEventListener("keydown", this._focusTrapHandler, true); // `true` is the capture flag which allows beating Foundry to the event.
         html.find("input").on("keydown", this._onInputKeydown.bind(this));
-        html.find("option").addClass("option");
+        html.find("option").addClass("select__option");
         const $showImage = this.element.find("[data-action='show-image']"); //MAYBE button class
         $showImage.on("click", this._onShowImage.bind(this));
         if (!this._hoveredCheckboxes) {

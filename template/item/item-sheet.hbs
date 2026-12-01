@@ -7,7 +7,9 @@
             </figure>
             <section class="sheet__basics-section sheet__basics-section--name">
                 <label class="label" for="{{item.id}}-name">{{localize 'UA.Name'}}:</label>
-                <input type="text" id="{{item.id}}-name" class="sheet__name text-input text-input--large" name="name" value="{{item.name}}" data-dtype="String" required>
+                <div class="sheet__name">
+                    <input type="text" id="{{item.id}}-name" class="text-input text-input--large" {{#if (or (isGM) (not item.system.options.hideName))}}name="name" {{/if}}value="{{#if (or (isGM) (not item.system.options.hideName))}}{{item.name}}{{else}}&quest;{{/if}}" data-dtype="String" {{disabled (and (not (isGM)) item.system.options.hideName)}} required>{{#if (and (isGM) item.system.options.hideName)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
+                </div>
             </section>
         </div>
         <nav class="sheet__navigation">
@@ -37,14 +39,26 @@
                 {{editor enrichedPrivateNotes target="system.notes.private" engine="prosemirror" button=true}}
             </section>
         </div>
-        <div class="tab" data-tab="options">
+        <div class="tab{{#if (isGM)}} tab--2-columns{{/if}}" data-tab="options">
             <section class="tab__section tab__section--editor">
                 <h2 class="heading">{{localize 'UA.GeneralOptions'}}:</h2>
                 <p style="text-align: center">Coming soon.</p>{{!-- //FIX --}}
             </section>{{#if (isGM)}}
             <section class="tab__section">
                 <h2 class="heading">{{localize 'UA.GMOptions'}}:</h2>
-                <p style="text-align: center">Coming soon.</p>{{!-- //FIX --}}
+                <div class="items items--options">
+                    <div class="items__list-wrapper">
+                        <ul class="items__list">
+                            <li class="items__row option">
+                                <input type="checkbox" id="{{item.id}}-hide-name" class="checkbox-input option__checkbox" name="system.options.hideName" data-dtype="Boolean" {{checked item.system.options.hideName}}>
+                                <div>
+                                    <label class="option__name" for="{{item.id}}-hide-name">{{localize 'UA.HideName'}}</label>
+                                    <p>{{localize 'UA.HideItemName_Details'}}</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
             </section>{{/if}}
         </div>
     </div>

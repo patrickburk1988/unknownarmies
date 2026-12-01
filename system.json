@@ -16,7 +16,7 @@
     "download": "https://github.com/patrickburk1988/unknownarmies/releases/download/v1.4.7/unknownarmies.zip",
     "compatibility": {
         "minimum": 13,
-        "verified": "14.370"
+        "verified": "14.371"
     },
     "documentTypes": {
         "Actor": {
