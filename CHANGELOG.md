@@ -1,6 +1,8 @@
 ## v1.4.7
 
 - Added option to hide sheet name from players.
+- Added option to hide artifact power from players.
+- Fixed incorrect display logic for hidden artifact charges.
 - Added "hidden indicator" for hidden sheet values (GM only).
 - Added cabal member name tooltip on hover.
 - Added filter and icon for dead cabal members.

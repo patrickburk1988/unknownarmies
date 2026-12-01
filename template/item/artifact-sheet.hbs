@@ -74,6 +74,20 @@
                                     <p>{{localize 'UA.HideArtifactName_Details'}}</p>
                                 </div>
                             </li>
+                            <li class="items__row option">
+                                <input type="checkbox" id="{{item.id}}-hide-power" class="checkbox-input option__checkbox" name="system.options.hidePower" data-dtype="Boolean" {{checked item.system.options.hidePower}}>
+                                <div>
+                                    <label class="option__name" for="{{item.id}}-hide-power">{{localize 'UA.HidePower'}}</label>
+                                    <p>{{localize 'UA.HidePower_Details'}}</p>
+                                </div>
+                            </li>
+                            <li class="items__row option">
+                                <input type="checkbox" id="{{item.id}}-hide-charges" class="checkbox-input option__checkbox" name="system.options.hideCharges" data-dtype="Boolean" {{checked item.system.options.hideCharges}}>
+                                <div>
+                                    <label class="option__name" for="{{item.id}}-hide-charges">{{localize 'UA.HideCharges'}}</label>
+                                    <p>{{localize 'UA.HideCharges_Details'}}</p>
+                                </div>
+                            </li>
                         </ul>
                     </div>
                 </div>
