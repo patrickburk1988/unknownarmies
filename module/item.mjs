@@ -60,4 +60,21 @@ export class UAItem extends Item
 
     async _preUpdateSpell (changed) {
     }
+
+    _onUpdate (changed, options, userId) {
+        super._onUpdate(changed, options, userId);
+        if (foundry.utils.hasProperty(changed, "system.options.hideName")) {
+            game.documentIndex.replaceDocument(this); // Fixes stale search index.
+            if (!this.isEmbedded) {
+                ui.items.render();
+            }
+        }
+    }
+
+    prepareBaseData() {
+        super.prepareBaseData();
+        if (this.system.options?.hideName && !game.user?.isGM) {
+            this.name = "???";
+        }
+    }
 }

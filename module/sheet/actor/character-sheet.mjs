@@ -50,13 +50,12 @@ export class UACharacterSheet extends UABaseActorSheet
             data.cabalOptions[cabal.uuid] = cabal.name;
         }
         data.items = this.actor.items.contents.sort((a, b) => a.sort - b.sort).map(item => {
-            return item.type !== "identity" ? item.toObject() : {
-                ...item.toObject(),
-                system: {
-                    ...item.toObject().system,
-                    featureList: item.system.featureList
-                }
-            };
+            const itemData = item.toObject();
+            itemData.name = item.name;
+            if (item.type === "identity") {
+                itemData.system.featureList = item.system.featureList;
+            }
+            return itemData;
         });
         data.optionsFearShockMeter = this.actor.system.schema.fields.passions.fields.fear.fields.shockMeter.choices;
         data.enrichedAppearance = await this._enrich(this.object.system.appearance);

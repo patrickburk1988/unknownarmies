@@ -27,7 +27,7 @@
             <section class="sheet__basics-section sheet__basics-section--name">
                 <label class="label" for="{{actor.id}}-name">{{localize 'UA.Name'}}:</label>
                 <div class="sheet__name">
-                    <input type="text" id="{{actor.id}}-name" class="text-input text-input--large" {{#if (or (isGM) (not actor.system.options.hideName))}}name="name" {{/if}}value="{{#if (or (isGM) (not actor.system.options.hideName))}}{{actor.name}}{{else}}&quest;{{/if}}" data-dtype="String" {{disabled (and (not (isGM)) actor.system.options.hideName)}} required>{{#if (and (isGM) actor.system.options.hideName)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
+                    <input type="text" id="{{actor.id}}-name" class="text-input text-input--large" name="name" value="{{actor.name}}" data-dtype="String" {{disabled (and (not (isGM)) actor.system.options.hideName)}} required>{{#if (and (isGM) actor.system.options.hideName)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
                 </div>
                 <label class="label" for="{{actor.id}}-concept">{{localize 'UA.Concept'}}:</label>
                 <input type="text" id="{{actor.id}}-concept" class="text-input" name="system.concept" value="{{actor.system.concept}}" data-dtype="String">
@@ -149,8 +149,8 @@
                                     </div>{{/if}}
                                     <button class="button button--manage item__button item__button--manage" data-action="manage-item"><i class="fas fa-ellipsis"></i></button>
                                     <div class="capsule capsule--identity-name-{{#if (equals (setting 'IdentitiesButtonStyle') 1)}}button{{else}}text{{/if}}">
-                                        <button class="button button--roll capsule__cell item__button item__button--roll{{#if (equals (setting 'IdentitiesButtonStyle') 2)}} item__button--square{{/if}}" data-action="{{#if (equals (setting 'IdentitiesSelectFeatureWhenRolling') 2)}}select-identity-feature{{else}}roll{{/if}}" data-roll-label="{{item.name}}{{#if item.system.type}} ({{localize (concat 'UA.' item.system.type 'Identity')}}){{/if}}" data-roll-target="{{item.system.percentage}}">{{#if (equals (setting 'IdentitiesButtonStyle') 1)}}{{item.name}}{{else}}<i class="button__icon fas fa-dice-d10"></i>{{/if}}</button>{{!-- //FIX --}}{{#if (equals (setting 'IdentitiesButtonStyle') 2)}}
-                                        <span class="capsule__cell identity__name">{{item.name}}</span>{{/if}}
+                                        <button class="button button--roll capsule__cell item__button item__button--roll{{#if (equals (setting 'IdentitiesButtonStyle') 2)}} item__button--square{{/if}}" data-action="{{#if (equals (setting 'IdentitiesSelectFeatureWhenRolling') 2)}}select-identity-feature{{else}}roll{{/if}}" data-roll-label="{{item.name}}{{#if item.system.type}} ({{localize (concat 'UA.' item.system.type 'Identity')}}){{/if}}" data-roll-target="{{item.system.percentage}}">{{#if (equals (setting 'IdentitiesButtonStyle') 1)}}{{item.name}}{{#if (and (isGM) item.system.options.hideName)}} <i class="fas fa-eye-slash"></i>{{/if}}{{else}}<i class="button__icon fas fa-dice-d10"></i>{{/if}}</button>{{#if (equals (setting 'IdentitiesButtonStyle') 2)}}
+                                        <span class="capsule__cell identity__name">{{item.name}}{{#if (and (isGM) item.system.options.hideName)}} <i class="fas fa-eye-slash"></i>{{/if}}</span>{{/if}}
                                         <div class="capsule__cell number-percentage number-percentage--pseudo-number">
                                             <span>{{item.system.percentage}}</span>
                                             <span class="number-percentage__percentage">%</span>
@@ -246,7 +246,7 @@
                         <ul class="items__list">{{#each items as |item itemId|}}{{#if (equals item.type 'ritual')}}
                             <li class="item items__row" data-item-id="{{item._id}}">
                                 <button class="button button--roll item__button item__button--roll item__button--square" data-action="roll" data-roll-label="{{item.name}}" data-roll-target="" title="Functionality coming soon!" disabled><i class="button__icon fas fa-dice-d10"></i></button>{{!-- //FIX --}}
-                                <div class="items__column" title="{{stripHTML item.system.effect}}">{{item.name}}</div>
+                                <div class="items__column" title="{{stripHTML item.system.effect}}">{{item.name}}{{#if (and (isGM) item.system.options.hideName)}} <i class="fas fa-eye-slash"></i>{{/if}}</div>
                                 <div class="items__column">{{item.system.cost.amount}}{{#if item.system.cost.type}} {{localize (concat 'UA.' (capitalize item.system.cost.type) '_Abbreviation')}}{{/if}}</div>
                                 <button class="button button--manage item__button item__button--manage" data-action="manage-item"><i class="fas fa-ellipsis"></i></button>
                             </li>{{/if}}{{/each}}
@@ -267,7 +267,7 @@
                         <ul class="items__list">{{#each items as |item itemId|}}{{#if (equals item.type 'spell')}}
                             <li class="item items__row" data-item-id="{{item._id}}">
                                 <button class="button button--roll item__button item__button--roll item__button--square" data-action="roll" data-roll-label="{{item.name}}" data-roll-target="" title="Functionality coming soon!" disabled><i class="button__icon fas fa-dice-d10"></i></button>{{!-- //FIX --}}
-                                <div class="items__column" title="{{stripHTML item.system.effect}}">{{item.name}}</div>
+                                <div class="items__column" title="{{stripHTML item.system.effect}}">{{item.name}}{{#if (and (isGM) item.system.options.hideName)}} <i class="fas fa-eye-slash"></i>{{/if}}</div>
                                 <div class="items__column">{{item.system.cost.amount}}{{#if item.system.cost.type}} {{localize (concat 'UA.' (capitalize item.system.cost.type) '_Abbreviation')}}{{/if}}</div>
                                 <button class="button button--manage item__button item__button--manage" data-action="manage-item"><i class="fas fa-ellipsis"></i></button>
                             </li>{{/if}}{{/each}}
@@ -299,8 +299,10 @@
                         <ul class="items__list">{{#each items as |item itemId|}}{{#if (equals item.type 'artifact')}}
                             <li class="item items__row" data-item-id="{{item._id}}">
                                 <button class="button button--roll item__button item__button--roll item__button--square" data-action="roll" data-roll-label="{{item.name}}" data-roll-target="" title="Functionality coming soon!" disabled><i class="button__icon fas fa-dice-d10"></i></button>{{!-- //FIX --}}
-                                <div class="items__column" title="{{stripHTML item.system.effect}}">{{item.name}}</div>
-                                <div class="items__column">{{#if item.system.options.hideCharges}}&quest;{{else}}{{#if item.system.charges.isEternal}}&infin;{{else}}{{item.system.charges.amount}}{{/if}}{{/if}}</div>
+                                <div class="items__column" title="{{stripHTML item.system.effect}}">{{item.name}}{{#if (and (isGM) item.system.options.hideName)}} <i class="fas fa-eye-slash"></i>{{/if}}</div>
+                                <div class="items__column">
+                                    {{#if (or (isGM) (not item.system.options.hideCharges))}}{{#if item.system.charges.isEternal}}&infin;{{else}}{{item.system.charges.amount}}{{/if}}{{else}}&quest;{{/if}}{{#if (and (isGM) item.system.options.hideCharges)}} <i class="fas fa-eye-slash"></i>{{/if}}
+                                </div>
                                 <button class="button button--manage item__button item__button--manage" data-action="manage-item"><i class="fas fa-ellipsis"></i></button>
                             </li>{{/if}}{{/each}}
                         </ul>
@@ -319,7 +321,7 @@
                         <ul class="items__list">{{#each items as |item itemId|}}{{#if (equals item.type 'item')}}
                             <li class="item items__row" data-item-id="{{item._id}}">
                                 <button class="button button--roll item__button item__button--roll item__button--square" data-action="roll" data-roll-label="{{item.name}}" data-roll-target="" title="Functionality coming soon!" disabled><i class="button__icon fas fa-dice-d10"></i></button>{{!-- //FIX --}}
-                                <div class="items__column" title="{{stripHTML item.system.effect}}">{{item.name}}</div>
+                                <div class="items__column" title="{{stripHTML item.system.effect}}">{{item.name}}{{#if (and (isGM) item.system.options.hideName)}} <i class="fas fa-eye-slash"></i>{{/if}}</div>
                                 <button class="button button--manage item__button item__button--manage" data-action="manage-item"><i class="fas fa-ellipsis"></i></button>
                             </li>{{/if}}{{/each}}
                         </ul>

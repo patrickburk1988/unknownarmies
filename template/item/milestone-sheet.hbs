@@ -9,7 +9,7 @@
                 <label class="label" for="{{item.id}}-name">{{localize 'UA.Name'}}:</label>
                 <div class="capsule capsule--milestone">
                     <div class="sheet__name">
-                        <input type="text" id="{{item.id}}-name" class="capsule__cell text-input text-input--large" {{#if (or (isGM) (not item.system.options.hideName))}}name="name" {{/if}}value="{{#if (or (isGM) (not item.system.options.hideName))}}{{item.name}}{{else}}&quest;{{/if}}" data-dtype="String" {{disabled (and (not (isGM)) item.system.options.hideName)}} required>{{#if (and (isGM) item.system.options.hideName)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
+                        <input type="text" id="{{item.id}}-name" class="capsule__cell text-input text-input--large" name="name" value="{{item.name}}" data-dtype="String" {{disabled (and (not (isGM)) item.system.options.hideName)}} required>{{#if (and (isGM) item.system.options.hideName)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
                     </div>
                     <div class="capsule__cell number-percentage number-percentage--large">
                         <input type="number" class="capsule__cell number-input number-input--large" name="system.percentage" value="{{item.system.percentage}}" min="-100" max="100" data-dtype="Number">

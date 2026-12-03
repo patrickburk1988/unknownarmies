@@ -1,3 +1,5 @@
+//TODO Figure out how to obfuscate token names.
+
 import { UACharacterData } from "./data/actor/character-data.mjs";
 
 export class UAActor extends Actor
@@ -56,6 +58,10 @@ export class UAActor extends Actor
 
     _onUpdate (changed, options, userId) {
         super._onUpdate(changed, options, userId);
+        if (foundry.utils.hasProperty(changed, "system.options.hideName")) {
+            game.documentIndex.replaceDocument(this); // Fixes stale search index.
+            ui.actors.render();
+        }
         if (this.type === "character") {
             this._renderCabals(this.system.cabal, options.unknownarmies?.previousCabal);
         }
@@ -66,6 +72,13 @@ export class UAActor extends Actor
             if (uuid) {
                 fromUuidSync(uuid)?.render();
             }
+        }
+    }
+
+    prepareBaseData() {
+        super.prepareBaseData();
+        if (this.system.options?.hideName && !game.user?.isGM) {
+            this.name = "???";
         }
     }
 }
