@@ -68,7 +68,24 @@ Hooks.once("ready", async function() {
     await migrate();
 });
 
-Hooks.on("renderDialog", function (dialog, html, data) {
+for (const hook of ["renderActorDirectory", "renderItemDirectory"]) {
+    Hooks.on(hook, (directory, html) => {
+        if (!game.user.isGM) {
+            return;
+        }
+        for (const li of html.querySelectorAll("li.directory-item.entry[data-entry-id]")) {
+            const entryName = li.querySelector(".entry-name");
+            if (!entryName || entryName.querySelector(".fa-eye-slash")) {
+                continue;
+            }
+            if (directory.collection.get(li.dataset.entryId)?.system.options?.hideName) {
+                entryName.insertAdjacentHTML("afterbegin", `<i class="fas fa-eye-slash"></i> `);
+            }
+        }
+    });
+}
+
+Hooks.on("renderDialog", (dialog, html) => {
     Array.from(html.find("#document-create option")).forEach(i => {
         if (hiddenTypes.has(i.value)) {
             i.remove();
@@ -76,7 +93,7 @@ Hooks.on("renderDialog", function (dialog, html, data) {
     });
 });
 
-Hooks.on("renderDialogV2", function (dialog, html, data) {
+Hooks.on("renderDialogV2", (dialog, html) => {
     Array.from($(html).find("select[name='type'] option")).forEach(i => {
         if (hiddenTypes.has(i.value)) {
             i.remove();
