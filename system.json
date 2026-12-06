@@ -20,16 +20,82 @@
     },
     "documentTypes": {
         "Actor": {
-            "character": {},
-            "cabal": {}
+            "character": {
+                "htmlFields": [
+                    "appearance",
+                    "background",
+                    "notes.private",
+                    "notes.public",
+                    "personality"
+                ]
+            },
+            "cabal": {
+                "htmlFields": [
+                    "notes.private",
+                    "notes.public"
+                ]
+            }
         },
         "Item": {
-            "artifact": {},
-            "identity": {},
-            "item": {},
-            "milestone": {},
-            "ritual": {},
-            "spell": {}
+            "artifact": {
+                "htmlFields": [
+                    "description",
+                    "effect",
+                    "notes.private",
+                    "notes.public"
+                ]
+            },
+            "identity": {
+                "htmlFields": [
+                    "adept.domain",
+                    "adept.generateCharge.major",
+                    "adept.generateCharge.minor",
+                    "adept.generateCharge.significant",
+                    "adept.taboos",
+                    "avatar.attributes",
+                    "avatar.channels.first",
+                    "avatar.channels.fourth",
+                    "avatar.channels.godwalker",
+                    "avatar.channels.second",
+                    "avatar.channels.third",
+                    "avatar.symbols",
+                    "avatar.taboos",
+                    "details",
+                    "mundane.ofCourseICan",
+                    "notes.private",
+                    "notes.public"
+                ]
+            },
+            "item": {
+                "htmlFields": [
+                    "description",
+                    "effect",
+                    "notes.private",
+                    "notes.public"
+                ]
+            },
+            "milestone": {
+                "htmlFields": [
+                    "description",
+                    "notes.private",
+                    "notes.public"
+                ]
+            },
+            "ritual": {
+                "htmlFields": [
+                    "action",
+                    "effect",
+                    "notes.private",
+                    "notes.public"
+                ]
+            },
+            "spell": {
+                "htmlFields": [
+                    "effect",
+                    "notes.private",
+                    "notes.public"
+                ]
+            }
         }
     },
     "esmodules": [
@@ -62,7 +128,6 @@
     "background": "systems/unknownarmies/image/system-background.webp",
     "media": [{
         "type": "cover",
-        "url": "https://raw.githubusercontent.com/patrickburk1988/unknownarmies/main/image/system-background.webp",
-        "caption": "Unknown Armies"
+        "url": "https://raw.githubusercontent.com/patrickburk1988/unknownarmies/main/image/system-background.webp"
     }]
 }
