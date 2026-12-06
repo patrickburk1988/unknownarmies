@@ -33,18 +33,8 @@ Hooks.once("init", function() {
 });
 
 Hooks.once("ready", async function() {
-    const lang = game.i18n.lang;
-    const themeSetting = game.settings.get("unknownarmies", "Sheet&UITheme");
-    const theme = [null, "blue", "green", "grey", "purple", "red"][themeSetting];
-    if (!theme) {
-        throw new Error(`Unknown Armies | Invalid "Sheet & UI Theme" setting value: ${themeSetting}`);
-    }
+    applyTheme(game.settings.get("unknownarmies", "Sheet&UITheme"));
     document.documentElement.style.setProperty("--ua-SCROLLBAR-WIDTH", `${UAUtils.scrollbarWidth}px`);
-    document.body.classList.add(
-        ...("language" + (lang === "en" ? "" : " language--" + lang)).split(" "),
-        "theme",
-        "theme--" + theme
-    );
     //MAYBE Re-implement the chat control icon using renderChatInput?
     // const chatControlIcon = document.querySelector(".chat-control-icon i");
     // if (chatControlIcon) {
@@ -100,6 +90,14 @@ Hooks.on("renderDialogV2", (dialog, html) => {
         }
     });
 });
+
+function applyTheme(themeSetting) {
+    const theme = [null, "blue", "green", "grey", "purple", "red"][themeSetting];
+    if (!theme) {
+        throw new Error(`Unknown Armies | Invalid "Sheet & UI Theme" setting value: ${themeSetting}`);
+    }
+    document.body.setAttribute("data-theme", theme);
+}
 
 function registerDataModels() {
     CONFIG.Actor.dataModels = {
@@ -211,7 +209,7 @@ function registerSettings() {
         default: 1,
         hint: "UA.Sheet&UITheme_Hint",
         name: "UA.Sheet&UITheme",
-        requiresReload: true, //MAYBE
+        onChange: applyTheme,
         scope: "world", //MAYBE
         type: Number
     });

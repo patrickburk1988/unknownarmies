@@ -62,16 +62,12 @@
             <section class="tab__section">
                 <h2 class="heading">{{localize 'UA.Obsession&Passions'}}:</h2>
                 <div class="obsession-passions">
-                    <label class="label" for="{{actor.id}}-obsession">{{localize 'UA.Obsession'}}:</label>
-                    <input type="text" id="{{actor.id}}-obsession" class="text-input obsession-passions__name" name="system.obsession" value="{{actor.system.obsession}}" data-dtype="String">
-                    {{#each actor.system.passions as |passionData passionName|}}{{#if (equals passionName 'rage')}}
-                    <span></span>{{/if}}
-                    <label class="label" for="{{../actor.id}}-{{passionName}}">{{localize (concat 'UA.' (capitalize passionName))}}:</label>
+                    <label class="label obsession-passions__label" for="{{actor.id}}-obsession">{{localize 'UA.Obsession'}}:</label>
+                    <input type="text" id="{{actor.id}}-obsession" class="text-input obsession-passions__name" name="system.obsession" value="{{actor.system.obsession}}" data-dtype="String">{{#each actor.system.passions as |passionData passionName|}}
+                    <label class="label obsession-passions__label" for="{{../actor.id}}-{{passionName}}">{{localize (concat 'UA.' (capitalize passionName))}}:</label>
                     <input type="text" id="{{../actor.id}}-{{passionName}}" class="text-input obsession-passions__name" name="system.passions.{{passionName}}.name" value="{{passionData.name}}" data-dtype="String">
                     <input type="checkbox" class="checkbox-input" name="system.passions.{{passionName}}.isUsed"{{#if ../actor.system.isBurnedOut}} title="{{localize 'UA.BurnedOut'}}"{{/if}} data-dtype="Boolean" {{checked passionData.isUsed}} {{disabled ../actor.system.isBurnedOut}}>{{/each}}
-                    <span></span>
-                    {{!-- <span></span> --}}
-                    <label class="label" for="{{actor.id}}-fear-shock-meter">{{localize 'UA.FearShockMeter'}}:</label>
+                    <label class="label obsession-passions__label obsession-passions__label--fear-shock-meter" for="{{actor.id}}-fear-shock-meter">{{localize 'UA.FearShockMeter'}}:</label>
                     <div class="select">
                         <select id="{{actor.id}}-fear-shock-meter" class="select__inner" name="system.passions.fear.shockMeter">{{selectOptions optionsFearShockMeter selected=actor.system.passions.fear.shockMeter localize=true blank=""}}</select>
                     </div>
