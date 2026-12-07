@@ -732,7 +732,7 @@ body{
 }
 .sheet .label{
     justify-self:end;
-    text-align:right;
+    text-align:end;
     white-space:break-spaces;
     width:-moz-min-content;
     width:min-content;
