@@ -5,7 +5,7 @@
 - Fixed incorrect display logic for hidden artifact charges.
 - Added "hidden indicator" for hidden sheet values (GM only).
 - Added cabal member name tooltip on hover.
-- Added filter and icon for dead cabal members.
+- Added skull icon and image filter for dead cabal members.
 - Sorted dead cabal members after living ones.
 - Standardized opacity/color of disabled elements.
 - Added grid distance, readme, changelog, and bugs to manifest.
