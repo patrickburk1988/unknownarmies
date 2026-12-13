@@ -1,3 +1,7 @@
+## v1.4.8
+
+- Tweaked sheet backgrounds and accent colors.
+
 ## v1.4.7
 
 - Added option to hide sheet name from players.

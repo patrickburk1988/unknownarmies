@@ -190,9 +190,7 @@
 }
 
 [data-theme=green]{
-    --ua-COLOR-ACCENT-DARK:#005121;
-    --ua-COLOR-ACCENT-DARK:#00563c;
-    --ua-COLOR-ACCENT-DARK:#005447;
+    --ua-COLOR-ACCENT-DARK:#004932;
     --ua-COLOR-NEUTRAL-DARK:#051007;
     --ua-COLOR-NEUTRAL-DARK:#090f0a;
     --ua-COLOR-NEUTRAL-DARK:#031105;
@@ -201,8 +199,6 @@
 }
 
 [data-theme=grey]{
-    --ua-COLOR-ACCENT-DARK:#424242;
-    --ua-COLOR-ACCENT-DARK:#292e35;
     --ua-COLOR-ACCENT-DARK:#2e2e2e;
     --ua-COLOR-NEUTRAL-DARK:#0c0d0f;
     --ua-COLOR-NEUTRAL-LIGHT:#fbfbfb;
@@ -404,7 +400,7 @@ body{
     --ua-BUTTON-ICON-MARGIN-LEFT:2px;
 }
 .sheet .button.button--roll:not(:disabled):hover{
-    --ua-BUTTON-ICON-ANIMATION:a 0.9s, b 0.9s;
+    --ua-BUTTON-ICON-ANIMATION:die-hop 0.9s, die-spin 0.9s;
     filter:saturate(2);
 }
 .sheet .button.button--text{
@@ -919,7 +915,7 @@ body{
 }
 .sheet .radio-input:not(:disabled):hover{
     --ua-RADIO-SCALE:scale(0.9);
-    animation:c 1s step-end infinite;
+    animation:notch-jitter 1s step-end infinite;
     box-shadow:0 0 10px #dfff00;
 }
 .sheet .radio-input:not(:disabled):active{
@@ -1020,7 +1016,7 @@ body{
     position:absolute;
 }
 .sheet .shock-meter__reset-failed-notches:not(:disabled):hover{
-    animation:d .7s;
+    animation:reset-spin .7s;
 }
 .sheet .shock-meter__section{
     display:grid;
@@ -1107,7 +1103,7 @@ body{
     font-weight:100 900;
     src:url(../font/mendl-sans-vf-dusk-semibold.woff2) format(woff2);
 }
-@keyframes a{
+@keyframes die-hop{
     0%{
         animation-timing-function:ease-out;
         scale:1;
@@ -1139,7 +1135,7 @@ body{
         translate:0 0;
     }
 }
-@keyframes b{
+@keyframes die-spin{
     0%{
         animation-timing-function:ease-out;
         rotate:0deg;
@@ -1164,7 +1160,7 @@ body{
         rotate:2turn;
     }
 }
-@keyframes c{
+@keyframes notch-jitter{
     15%{
         rotate:-2deg;
         translate:-1px 1px;
@@ -1190,7 +1186,7 @@ body{
         translate:1px -1px;
     }
 }
-@keyframes d{
+@keyframes reset-spin{
     0%{
         animation-timing-function:ease-out;
         rotate:0deg;

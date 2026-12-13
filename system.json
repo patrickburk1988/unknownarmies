@@ -12,8 +12,8 @@
     "readme": "https://raw.githubusercontent.com/patrickburk1988/unknownarmies/main/README.md",
     "changelog": "https://github.com/patrickburk1988/unknownarmies/blob/main/CHANGELOG.md",
     "bugs": "https://github.com/patrickburk1988/unknownarmies/issues",
-    "version": "1.4.7",
-    "download": "https://github.com/patrickburk1988/unknownarmies/releases/download/v1.4.7/unknownarmies.zip",
+    "version": "1.4.8",
+    "download": "https://github.com/patrickburk1988/unknownarmies/releases/download/v1.4.8/unknownarmies.zip",
     "compatibility": {
         "minimum": 13,
         "verified": "14.371"
