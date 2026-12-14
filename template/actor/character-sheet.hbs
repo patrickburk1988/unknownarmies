@@ -1,18 +1,18 @@
 <form class="sheet__form {{cssClass}}">
     {{!-- //FIX BELOW --}}
     {{!-- <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr; gap: 5px; margin: 15px;">
-        <button class="button">Open Cabal</button>
-        <button class="button button--enlarge"><i class="button__icon fas fa-image"></i></button>
-        <button class="button button--navigate">Main Tab</button>
-        <button class="button button--navigate active">Magick Tab</button>
-        <button class="button button--manage"><i class="fas fa-plus"></i></button>
-        <button class="button button--roll">Relationship</button>
-        <button class="button" disabled>Open Cabal</button>
-        <button class="button button--enlarge" disabled><i class="button__icon fas fa-image"></i></button>
-        <button class="button button--navigate" disabled>Main Tab</button>
-        <button class="button button--navigate active" disabled>Magick Tab</button>
-        <button class="button button--manage" disabled><i class="fas fa-plus"></i></button>
-        <button class="button button--roll" disabled>Relationship</button>
+        <button type="button" class="button">Open Cabal</button>
+        <button type="button" class="button button--enlarge"><i class="button__icon fas fa-image"></i></button>
+        <button type="button" class="button button--navigate">Main Tab</button>
+        <button type="button" class="button button--navigate active">Magick Tab</button>
+        <button type="button" class="button button--manage"><i class="fas fa-plus"></i></button>
+        <button type="button" class="button button--roll">Relationship</button>
+        <button type="button" class="button" disabled>Open Cabal</button>
+        <button type="button" class="button button--enlarge" disabled><i class="button__icon fas fa-image"></i></button>
+        <button type="button" class="button button--navigate" disabled>Main Tab</button>
+        <button type="button" class="button button--navigate active" disabled>Magick Tab</button>
+        <button type="button" class="button button--manage" disabled><i class="fas fa-plus"></i></button>
+        <button type="button" class="button button--roll" disabled>Relationship</button>
     </div> --}}
     {{!-- //FIX ABOVE --}}
     <div class="statuses">{{#if actor.system.isBurnedOut}}
@@ -22,39 +22,39 @@
         <div class="sheet__basics">
             <figure class="portrait">
                 <img class="portrait__image" data-edit="img" src="{{actor.img}}" alt="{{actor.name}} portrait">
-                <button class="button button--enlarge portrait__show-image" data-action="show-image"><i class="button__icon fas fa-image"></i></button>
+                <button type="button" class="button button--enlarge portrait__show-image" data-action="show-image"><i class="button__icon fas fa-image"></i></button>
             </figure>
             <section class="sheet__basics-section sheet__basics-section--name">
-                <label class="label" for="{{actor.id}}-name">{{localize 'UA.Name'}}:</label>
+                <label class="label" for="{{sheetId}}-name">{{localize 'UA.Name'}}:</label>
                 <div class="sheet__name">
-                    <input type="text" id="{{actor.id}}-name" class="text-input text-input--large" name="name" value="{{actor.name}}" data-dtype="String" {{disabled (and (not (isGM)) actor.system.options.hideName)}} required>{{#if (and (isGM) actor.system.options.hideName)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
+                    <input type="text" id="{{sheetId}}-name" class="text-input text-input--large" name="name" value="{{actor.name}}" {{disabled (and (not (isGM)) actor.system.options.hideName)}} required>{{#if (and (isGM) actor.system.options.hideName)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
                 </div>
-                <label class="label" for="{{actor.id}}-concept">{{localize 'UA.Concept'}}:</label>
-                <input type="text" id="{{actor.id}}-concept" class="text-input" name="system.concept" value="{{actor.system.concept}}" data-dtype="String">
+                <label class="label" for="{{sheetId}}-concept">{{localize 'UA.Concept'}}:</label>
+                <input type="text" id="{{sheetId}}-concept" class="text-input" name="system.concept" value="{{actor.system.concept}}">
                 <span></span>
-                <label class="label" for="{{actor.id}}-cabal">{{localize 'UA.Cabal'}}:</label>
+                <label class="label" for="{{sheetId}}-cabal">{{localize 'UA.Cabal'}}:</label>
                 <div class="capsule capsule--cabal">
                     <div class="capsule__cell select">
-                        <select id="{{actor.id}}-cabal" class="select__inner" name="system.cabal">{{selectOptions cabalOptions selected=actor.system.cabal blank=""}}</select>
+                        <select id="{{sheetId}}-cabal" class="select__inner" name="system.cabal">{{selectOptions cabalOptions selected=actor.system.cabal blank=""}}</select>
                     </div>
-                    <button class="button capsule__cell" data-action="open-actor" data-actor-uuid="{{actor.system.cabal}}" {{disabled (not actor.system.cabal)}}>{{localize 'UA.OpenCabal'}}</button>
+                    <button type="button" class="button capsule__cell" data-action="open-actor" data-actor-uuid="{{actor.system.cabal}}" {{disabled (not actor.system.cabal)}}>{{localize 'UA.OpenCabal'}}</button>
                 </div>
             </section>
             <section class="sheet__basics-section{{#if (not (isGM))}} sheet__basics-section--vertical{{/if}}">
-                <label class="label{{#if (not (isGM))}} label--centered{{/if}}" for="{{actor.id}}-wound-threshold">{{localize 'UA.WoundThreshold'}}:</label>
-                <input type="number" id="{{actor.id}}-wound-threshold" class="number-input{{#if (not (isGM))}} number-input--large{{/if}}" name="system.wounds.threshold" value="{{actor.system.wounds.threshold}}" min="0" data-dtype="Number">{{#if (isGM)}}
-                <label class="label" for="{{actor.id}}-wounds-suffered">{{localize 'UA.Wounds'}}:</label>
-                <input type="number" id="{{actor.id}}-wounds-suffered" class="number-input" name="system.wounds.suffered" value="{{actor.system.wounds.suffered}}" min="0" max="{{actor.system.wounds.threshold}}" data-dtype="Number">{{/if}}
+                <label class="label{{#if (not (isGM))}} label--centered{{/if}}" for="{{sheetId}}-wound-threshold">{{localize 'UA.WoundThreshold'}}:</label>
+                <input type="number" id="{{sheetId}}-wound-threshold" class="number-input{{#if (not (isGM))}} number-input--large{{/if}}" name="system.wounds.threshold" value="{{actor.system.wounds.threshold}}" min="0">{{#if (isGM)}}
+                <label class="label" for="{{sheetId}}-wounds-suffered">{{localize 'UA.Wounds'}}:</label>
+                <input type="number" id="{{sheetId}}-wounds-suffered" class="number-input" name="system.wounds.suffered" value="{{actor.system.wounds.suffered}}" min="0" max="{{actor.system.wounds.threshold}}">{{/if}}
             </section>
         </div>
         <nav class="sheet__navigation">
-            <button class="button button--navigate" data-tab="main">{{localize 'UA.Main'}}</button>
-            <button class="button button--navigate" data-tab="identities">{{localize 'UA.Identities'}}</button>
-            <button class="button button--navigate" data-tab="magick">{{localize 'UA.Magick'}}</button>
-            <button class="button button--navigate" data-tab="items">{{localize 'UA.Items'}}</button>
-            <button class="button button--navigate" data-tab="biography">{{localize 'UA.Biography'}}</button>
-            <button class="button button--navigate" data-tab="notes">{{localize 'UA.Notes'}}</button>
-            <button class="button button--navigate" data-tab="options">{{localize 'UA.Options'}}</button>
+            <button type="button" class="button button--navigate" data-tab="main">{{localize 'UA.Main'}}</button>
+            <button type="button" class="button button--navigate" data-tab="identities">{{localize 'UA.Identities'}}</button>
+            <button type="button" class="button button--navigate" data-tab="magick">{{localize 'UA.Magick'}}</button>
+            <button type="button" class="button button--navigate" data-tab="items">{{localize 'UA.Items'}}</button>
+            <button type="button" class="button button--navigate" data-tab="biography">{{localize 'UA.Biography'}}</button>
+            <button type="button" class="button button--navigate" data-tab="notes">{{localize 'UA.Notes'}}</button>
+            <button type="button" class="button button--navigate" data-tab="options">{{localize 'UA.Options'}}</button>
         </nav>
     </header>
     <div class="sheet__body">
@@ -62,14 +62,14 @@
             <section class="tab__section">
                 <h2 class="heading">{{localize 'UA.Obsession&Passions'}}:</h2>
                 <div class="obsession-passions">
-                    <label class="label obsession-passions__label" for="{{actor.id}}-obsession">{{localize 'UA.Obsession'}}:</label>
-                    <input type="text" id="{{actor.id}}-obsession" class="text-input obsession-passions__name" name="system.obsession" value="{{actor.system.obsession}}" data-dtype="String">{{#each actor.system.passions as |passionData passionName|}}
-                    <label class="label obsession-passions__label" for="{{../actor.id}}-{{passionName}}">{{localize (concat 'UA.' (capitalize passionName))}}:</label>
-                    <input type="text" id="{{../actor.id}}-{{passionName}}" class="text-input obsession-passions__name" name="system.passions.{{passionName}}.name" value="{{passionData.name}}" data-dtype="String">
-                    <input type="checkbox" class="checkbox-input" name="system.passions.{{passionName}}.isUsed"{{#if ../actor.system.isBurnedOut}} title="{{localize 'UA.BurnedOut'}}"{{/if}} data-dtype="Boolean" {{checked passionData.isUsed}} {{disabled ../actor.system.isBurnedOut}}>{{/each}}
-                    <label class="label obsession-passions__label obsession-passions__label--fear-shock-meter" for="{{actor.id}}-fear-shock-meter">{{localize 'UA.FearShockMeter'}}:</label>
+                    <label class="label obsession-passions__label" for="{{sheetId}}-obsession">{{localize 'UA.Obsession'}}:</label>
+                    <input type="text" id="{{sheetId}}-obsession" class="text-input obsession-passions__name" name="system.obsession" value="{{actor.system.obsession}}">{{#each actor.system.passions as |passionData passionName|}}
+                    <label class="label obsession-passions__label" for="{{../sheetId}}-{{passionName}}">{{localize (concat 'UA.' (capitalize passionName))}}:</label>
+                    <input type="text" id="{{../sheetId}}-{{passionName}}" class="text-input obsession-passions__name" name="system.passions.{{passionName}}.name" value="{{passionData.name}}">
+                    <input type="checkbox" class="checkbox-input" name="system.passions.{{passionName}}.isUsed"{{#if ../actor.system.isBurnedOut}} title="{{localize 'UA.BurnedOut'}}"{{/if}} {{checked passionData.isUsed}} {{disabled ../actor.system.isBurnedOut}}>{{/each}}
+                    <label class="label obsession-passions__label obsession-passions__label--fear-shock-meter" for="{{sheetId}}-fear-shock-meter">{{localize 'UA.FearShockMeter'}}:</label>
                     <div class="select">
-                        <select id="{{actor.id}}-fear-shock-meter" class="select__inner" name="system.passions.fear.shockMeter">{{selectOptions optionsFearShockMeter selected=actor.system.passions.fear.shockMeter localize=true blank=""}}</select>
+                        <select id="{{sheetId}}-fear-shock-meter" class="select__inner" name="system.passions.fear.shockMeter">{{selectOptions optionsFearShockMeter selected=actor.system.passions.fear.shockMeter localize=true blank=""}}</select>
                     </div>
                 </div>
             </section>
@@ -77,10 +77,10 @@
                 <h2 class="heading">{{localize 'UA.Relationships'}}:</h2>
                 <div class="relationships">
                     {{#each actor.system.relationships as |relationshipData relationshipName|}}<div class="capsule capsule--relationship">
-                        <button class="button button--roll capsule__cell" data-action="roll" data-roll-label="{{localize (concat 'UA.' (capitalize relationshipName))}}{{#if relationshipData.name}} ({{relationshipData.name}}){{/if}}" data-roll-target="{{relationshipData.percentage}}">{{localize (concat 'UA.' (capitalize relationshipName))}}</button>
-                        <input type="text" class="capsule__cell text-input" name="system.relationships.{{relationshipName}}.name" value="{{relationshipData.name}}" data-dtype="String">
+                        <button type="button" class="button button--roll capsule__cell" data-action="roll" data-roll-label="{{localize (concat 'UA.' (capitalize relationshipName))}}{{#if relationshipData.name}} ({{relationshipData.name}}){{/if}}" data-roll-target="{{relationshipData.percentage}}">{{localize (concat 'UA.' (capitalize relationshipName))}}</button>
+                        <input type="text" class="capsule__cell text-input" name="system.relationships.{{relationshipName}}.name" value="{{relationshipData.name}}">
                         <div class="capsule__cell number-percentage">
-                            <input type="number" class="capsule__cell number-input" name="system.relationships.{{relationshipName}}.percentage" value="{{relationshipData.percentage}}" min="0" max="100" step="5" data-dtype="Number">
+                            <input type="number" class="capsule__cell number-input" name="system.relationships.{{relationshipName}}.percentage" value="{{relationshipData.percentage}}" min="0" max="100" step="5">
                             <span class="capsule__cell number-percentage__percentage">%</span>
                         </div>
                     </div>{{/each}}
@@ -102,7 +102,7 @@
                             </fieldset>
                             <div class="shock-meter__abilities">
                                 <div class="capsule capsule--upbeat-ability">
-                                    <button class="button button--roll capsule__cell shock-meter__ability" data-action="roll" data-roll-label="{{localize (concat 'UA.' (capitalize (shockGaugeSchema shockMeterName 'upbeatAbility')))}}" data-roll-target="{{#each ../actor.system.abilities as |abilityValue abilityName|}}{{#if (equals abilityName (shockGaugeSchema shockMeterName 'upbeatAbility'))}}{{abilityValue}}{{/if}}{{/each}}">{{localize (concat 'UA.' (capitalize (shockGaugeSchema shockMeterName 'upbeatAbility')))}}</button>
+                                    <button type="button" class="button button--roll capsule__cell shock-meter__ability" data-action="roll" data-roll-label="{{localize (concat 'UA.' (capitalize (shockGaugeSchema shockMeterName 'upbeatAbility')))}}" data-roll-target="{{#each ../actor.system.abilities as |abilityValue abilityName|}}{{#if (equals abilityName (shockGaugeSchema shockMeterName 'upbeatAbility'))}}{{abilityValue}}{{/if}}{{/each}}">{{localize (concat 'UA.' (capitalize (shockGaugeSchema shockMeterName 'upbeatAbility')))}}</button>
                                     <div class="capsule__cell number-percentage number-percentage--pseudo-number">
                                         <span>{{#each ../actor.system.abilities as |abilityValue abilityName|}}{{#if (equals abilityName (shockGaugeSchema shockMeterName 'upbeatAbility'))}}{{abilityValue}}{{/if}}{{/each}}</span>
                                         <span class="number-percentage__percentage">%</span>
@@ -113,18 +113,18 @@
                                         <span>{{#each ../actor.system.abilities as |abilityValue abilityName|}}{{#if (equals abilityName (shockGaugeSchema shockMeterName 'downbeatAbility'))}}{{abilityValue}}{{/if}}{{/each}}</span>
                                         <span class="number-percentage__percentage">%</span>
                                     </div>
-                                    <button class="button button--roll capsule__cell shock-meter__ability" data-action="roll" data-roll-label="{{localize (concat 'UA.' (capitalize (shockGaugeSchema shockMeterName 'downbeatAbility')))}}" data-roll-target="{{#each ../actor.system.abilities as |abilityValue abilityName|}}{{#if (equals abilityName (shockGaugeSchema shockMeterName 'downbeatAbility'))}}{{abilityValue}}{{/if}}{{/each}}">{{localize (concat 'UA.' (capitalize (shockGaugeSchema shockMeterName 'downbeatAbility')))}}</button>
+                                    <button type="button" class="button button--roll capsule__cell shock-meter__ability" data-action="roll" data-roll-label="{{localize (concat 'UA.' (capitalize (shockGaugeSchema shockMeterName 'downbeatAbility')))}}" data-roll-target="{{#each ../actor.system.abilities as |abilityValue abilityName|}}{{#if (equals abilityName (shockGaugeSchema shockMeterName 'downbeatAbility'))}}{{abilityValue}}{{/if}}{{/each}}">{{localize (concat 'UA.' (capitalize (shockGaugeSchema shockMeterName 'downbeatAbility')))}}</button>
                                 </div>
                             </div>
                         </div>
                         <div class="shock-meter__section">
                             <fieldset class="shock-meter__notches shock-meter__notches--failed">
-                                <legend class="shock-meter__legend">{{localize 'UA.FailedNotches'}}:{{#if (exceeds shockMeterData.notches.failed 0)}} <button class="button button--text shock-meter__reset-failed-notches" data-action="reset-failed-notches" data-shock-meter="{{shockMeterName}}">&circlearrowleft;</button>{{/if}}</legend>
+                                <legend class="shock-meter__legend">{{localize 'UA.FailedNotches'}}:{{#if (exceeds shockMeterData.notches.failed 0)}} <button type="button" class="button button--text shock-meter__reset-failed-notches" data-action="reset-failed-notches" data-shock-meter="{{shockMeterName}}">&circlearrowleft;</button>{{/if}}</legend>
                                 {{#for 5}}<input type="radio" class="radio-input{{#if (exceeds shockMeterData.notches.failed this)}} radio-input--checked{{/if}}" name="system.shockGauge.{{shockMeterName}}.notches.failed" value="{{this}}" aria-label="{{this}}" {{checked (equals shockMeterData.notches.failed this)}}>{{/for}}
                             </fieldset>
                             <div class="shock-meter__ongoing-madness">
-                                <label class="label" for="{{../actor.id}}-{{shockMeterName}}-madness">{{localize 'UA.Madness'}}:</label>
-                                <input type="text" id="{{../actor.id}}-{{shockMeterName}}-madness" class="text-input" name="system.shockGauge.{{shockMeterName}}.ongoingMadness" value="{{shockMeterData.ongoingMadness}}" data-dtype="String">
+                                <label class="label" for="{{../sheetId}}-{{shockMeterName}}-madness">{{localize 'UA.Madness'}}:</label>
+                                <input type="text" id="{{../sheetId}}-{{shockMeterName}}-madness" class="text-input" name="system.shockGauge.{{shockMeterName}}.ongoingMadness" value="{{shockMeterData.ongoingMadness}}">
                             </div>
                         </div>
                     </div>{{/each}}
@@ -143,9 +143,9 @@
                                     <div class="identity__obsession-experience">{{#if item.system.isObsession}}
                                         <span class="identity__tag">{{localize 'UA.Obsession'}}</span>{{/if}}{{#if item.system.hasExperience}}<span class="identity__tag">{{localize 'UA.Experience'}}</span>{{/if}}
                                     </div>{{/if}}
-                                    <button class="button button--manage item__button item__button--manage" data-action="manage-item"><i class="fas fa-ellipsis"></i></button>
+                                    <button type="button" class="button button--manage item__button item__button--manage" data-action="manage-item"><i class="fas fa-ellipsis"></i></button>
                                     <div class="capsule capsule--identity-name-{{#if (equals (setting 'IdentitiesButtonStyle') 1)}}button{{else}}text{{/if}}">
-                                        <button class="button button--roll capsule__cell item__button item__button--roll{{#if (equals (setting 'IdentitiesButtonStyle') 2)}} item__button--square{{/if}}" data-action="{{#if (equals (setting 'IdentitiesSelectFeatureWhenRolling') 2)}}select-identity-feature{{else}}roll{{/if}}" data-roll-label="{{item.name}}{{#if item.system.type}} ({{localize (concat 'UA.' item.system.type 'Identity')}}){{/if}}" data-roll-target="{{item.system.percentage}}">{{#if (equals (setting 'IdentitiesButtonStyle') 1)}}{{item.name}}{{#if (and (isGM) item.system.options.hideName)}} <i class="fas fa-eye-slash"></i>{{/if}}{{else}}<i class="button__icon fas fa-dice-d10"></i>{{/if}}</button>{{#if (equals (setting 'IdentitiesButtonStyle') 2)}}
+                                        <button type="button" class="button button--roll capsule__cell item__button item__button--roll{{#if (equals (setting 'IdentitiesButtonStyle') 2)}} item__button--square{{/if}}" data-action="{{#if (equals (setting 'IdentitiesSelectFeatureWhenRolling') 2)}}select-identity-feature{{else}}roll{{/if}}" data-roll-label="{{item.name}}{{#if item.system.type}} ({{localize (concat 'UA.' item.system.type 'Identity')}}){{/if}}" data-roll-target="{{item.system.percentage}}">{{#if (equals (setting 'IdentitiesButtonStyle') 1)}}{{item.name}}{{#if (and (isGM) item.system.options.hideName)}} <i class="fas fa-eye-slash"></i>{{/if}}{{else}}<i class="button__icon fas fa-dice-d10"></i>{{/if}}</button>{{#if (equals (setting 'IdentitiesButtonStyle') 2)}}
                                         <span class="capsule__cell identity__name">{{item.name}}{{#if (and (isGM) item.system.options.hideName)}} <i class="fas fa-eye-slash"></i>{{/if}}</span>{{/if}}
                                         <div class="capsule__cell number-percentage number-percentage--pseudo-number">
                                             <span>{{item.system.percentage}}</span>
@@ -208,7 +208,7 @@
                                     <div class="identity__details-wrapper pseudo-editors__editor">
                                         <div class="identity__details">{{{item.system.adept.generateCharge.major}}}</div>
                                     </div>{{/if}}{{/if}}
-                                    {{#each item.system.featureList as |feature|}}{{#if (equals (setting 'IdentitiesSelectFeatureWhenRolling') 3)}}<button class="button button--roll identity__roll-button" data-action="roll" data-roll-header="{{localize feature}}" data-roll-label="{{item.name}}{{#if item.system.type}} ({{localize (concat 'UA.' item.system.type 'Identity')}}){{/if}}" data-roll-target="{{item.system.percentage}}">{{localize feature}}</button>{{else}}<span class="label">{{localize feature}}:</span>{{/if}}
+                                    {{#each item.system.featureList as |feature|}}{{#if (equals (setting 'IdentitiesSelectFeatureWhenRolling') 3)}}<button type="button" class="button button--roll identity__roll-button" data-action="roll" data-roll-header="{{localize feature}}" data-roll-label="{{item.name}}{{#if item.system.type}} ({{localize (concat 'UA.' item.system.type 'Identity')}}){{/if}}" data-roll-target="{{item.system.percentage}}">{{localize feature}}</button>{{else}}<span class="label">{{localize feature}}:</span>{{/if}}
                                     <div class="identity__details-wrapper pseudo-editors__editor">
                                         <div class="identity__details">{{#if (includes feature 'Coerces')}}{{localize 'UA.CoercesMeter_Details'}}{{else}}{{#if (includes feature 'Evaluates')}}{{localize 'UA.EvaluatesMeter_Details'}}{{else}}{{#if (includes feature 'Reads')}}{{localize 'UA.ReadsObsession/Passion_Details'}}{{else}}{{#if (includes feature 'Resists')}}{{localize 'UA.ResistsMeter_Details'}}{{else}}{{#if (includes feature 'Substitutes')}}{{localize 'UA.SubstitutesForAbility_Details'}}{{else}}{{#if (includes feature 'Alter')}}{{localize 'UA.AlterPassion_Details'}}{{else}}{{#if (includes feature 'Harm')}}{{localize 'UA.Harm_Details'}}{{else}}{{#if (includes feature 'Information')}}{{localize 'UA.Information_Details'}}{{else}}{{#if (includes feature 'Protection')}}{{localize 'UA.Protection_Details'}}{{else}}{{#if (includes feature 'Terrorize')}}{{localize 'UA.TerrorizeMeter_Details'}}{{else}}{{#if (includes feature '1-50')}}{{{item.system.avatar.channels.first}}}{{else}}{{#if (includes feature '51-70')}}{{{item.system.avatar.channels.second}}}{{else}}{{#if (includes feature '71-90')}}{{{item.system.avatar.channels.third}}}{{else}}{{#if (includes feature '91-98')}}{{{item.system.avatar.channels.fourth}}}{{else}}{{#if (includes feature '99')}}{{{item.system.avatar.channels.godwalker}}}{{else}}{{localize (concat feature '_Details')}}{{/if}}{{/if}}{{/if}}{{/if}}{{/if}}{{/if}}{{/if}}{{/if}}{{/if}}{{/if}}{{/if}}{{/if}}{{/if}}{{/if}}{{/if}}</div>
                                     </div>{{/each}}{{#if item.system.details}}
@@ -223,7 +223,7 @@
                         </ul>
                     </div>
                     <div class="items__row items__row--footer">
-                        <button class="button button--manage items__create-button items__create-button--footer" data-action="create-item" data-item-type="identity"><i class="fas fa-plus"></i></button>
+                        <button type="button" class="button button--manage items__create-button items__create-button--footer" data-action="create-item" data-item-type="identity"><i class="fas fa-plus"></i></button>
                     </div>
                 </div>
             </section>
@@ -236,15 +236,15 @@
                         <span></span>
                         <div class="items__column">{{localize 'UA.Ritual'}}</div>
                         <div class="items__column">{{localize 'UA.Cost'}}</div>
-                        <button class="button button--manage items__create-button" data-action="create-item" data-item-type="ritual"><i class="fas fa-plus"></i></button>
+                        <button type="button" class="button button--manage items__create-button" data-action="create-item" data-item-type="ritual"><i class="fas fa-plus"></i></button>
                     </div>
                     <div class="items__list-wrapper">
                         <ul class="items__list">{{#each items as |item itemId|}}{{#if (equals item.type 'ritual')}}
                             <li class="item items__row" data-item-id="{{item._id}}">
-                                <button class="button button--roll item__button item__button--roll item__button--square" data-action="roll" data-roll-label="{{item.name}}" data-roll-target="" title="Functionality coming soon!" disabled><i class="button__icon fas fa-dice-d10"></i></button>{{!-- //FIX --}}
+                                <button type="button" class="button button--roll item__button item__button--roll item__button--square" data-action="roll" data-roll-label="{{item.name}}" data-roll-target="" title="Functionality coming soon!" disabled><i class="button__icon fas fa-dice-d10"></i></button>{{!-- //FIX --}}
                                 <div class="items__column" title="{{stripHTML item.system.effect}}">{{item.name}}{{#if (and (isGM) item.system.options.hideName)}} <i class="fas fa-eye-slash"></i>{{/if}}</div>
                                 <div class="items__column">{{item.system.cost.amount}}{{#if item.system.cost.type}} {{localize (concat 'UA.' (capitalize item.system.cost.type) '_Abbreviation')}}{{/if}}</div>
-                                <button class="button button--manage item__button item__button--manage" data-action="manage-item"><i class="fas fa-ellipsis"></i></button>
+                                <button type="button" class="button button--manage item__button item__button--manage" data-action="manage-item"><i class="fas fa-ellipsis"></i></button>
                             </li>{{/if}}{{/each}}
                         </ul>
                     </div>
@@ -257,15 +257,15 @@
                         <span></span>
                         <div class="items__column">{{localize 'UA.Spell'}}</div>
                         <div class="items__column">{{localize 'UA.Cost'}}</div>
-                        <button class="button button--manage items__create-button" data-action="create-item" data-item-type="spell"><i class="fas fa-plus"></i></button>
+                        <button type="button" class="button button--manage items__create-button" data-action="create-item" data-item-type="spell"><i class="fas fa-plus"></i></button>
                     </div>
                     <div class="items__list-wrapper">
                         <ul class="items__list">{{#each items as |item itemId|}}{{#if (equals item.type 'spell')}}
                             <li class="item items__row" data-item-id="{{item._id}}">
-                                <button class="button button--roll item__button item__button--roll item__button--square" data-action="roll" data-roll-label="{{item.name}}" data-roll-target="" title="Functionality coming soon!" disabled><i class="button__icon fas fa-dice-d10"></i></button>{{!-- //FIX --}}
+                                <button type="button" class="button button--roll item__button item__button--roll item__button--square" data-action="roll" data-roll-label="{{item.name}}" data-roll-target="" title="Functionality coming soon!" disabled><i class="button__icon fas fa-dice-d10"></i></button>{{!-- //FIX --}}
                                 <div class="items__column" title="{{stripHTML item.system.effect}}">{{item.name}}{{#if (and (isGM) item.system.options.hideName)}} <i class="fas fa-eye-slash"></i>{{/if}}</div>
                                 <div class="items__column">{{item.system.cost.amount}}{{#if item.system.cost.type}} {{localize (concat 'UA.' (capitalize item.system.cost.type) '_Abbreviation')}}{{/if}}</div>
-                                <button class="button button--manage item__button item__button--manage" data-action="manage-item"><i class="fas fa-ellipsis"></i></button>
+                                <button type="button" class="button button--manage item__button item__button--manage" data-action="manage-item"><i class="fas fa-ellipsis"></i></button>
                             </li>{{/if}}{{/each}}
                         </ul>
                     </div>
@@ -276,8 +276,8 @@
                 <div class="charges">
                     {{#each actor.system.charges as |chargeValue chargeName|}}{{#if (or (equals chargeName 'significant') (equals chargeName 'major'))}}
                     <span></span>{{/if}}
-                    <label class="label" for="{{../actor.id}}-{{chargeName}}-charges">{{localize (concat 'UA.' (capitalize chargeName) 'Charges')}}:</label>
-                    <input type="number" id="{{../actor.id}}-{{chargeName}}-charges" class="number-input number-input--large" name="system.charges.{{chargeName}}" value="{{chargeValue}}" min="0" data-dtype="Number">{{/each}}
+                    <label class="label" for="{{../sheetId}}-{{chargeName}}-charges">{{localize (concat 'UA.' (capitalize chargeName) 'Charges')}}:</label>
+                    <input type="number" id="{{../sheetId}}-{{chargeName}}-charges" class="number-input number-input--large" name="system.charges.{{chargeName}}" value="{{chargeValue}}" min="0">{{/each}}
                 </div>
             </section>
         </div>
@@ -289,17 +289,17 @@
                         <span></span>
                         <div class="items__column">{{localize 'UA.Artifact'}}</div>
                         <div class="items__column">{{localize 'UA.Charges'}}</div>
-                        <button class="button button--manage items__create-button" data-action="create-item" data-item-type="artifact"><i class="fas fa-plus"></i></button>
+                        <button type="button" class="button button--manage items__create-button" data-action="create-item" data-item-type="artifact"><i class="fas fa-plus"></i></button>
                     </div>
                     <div class="items__list-wrapper">
                         <ul class="items__list">{{#each items as |item itemId|}}{{#if (equals item.type 'artifact')}}
                             <li class="item items__row" data-item-id="{{item._id}}">
-                                <button class="button button--roll item__button item__button--roll item__button--square" data-action="roll" data-roll-label="{{item.name}}" data-roll-target="" title="Functionality coming soon!" disabled><i class="button__icon fas fa-dice-d10"></i></button>{{!-- //FIX --}}
+                                <button type="button" class="button button--roll item__button item__button--roll item__button--square" data-action="roll" data-roll-label="{{item.name}}" data-roll-target="" title="Functionality coming soon!" disabled><i class="button__icon fas fa-dice-d10"></i></button>{{!-- //FIX --}}
                                 <div class="items__column" title="{{stripHTML item.system.effect}}">{{item.name}}{{#if (and (isGM) item.system.options.hideName)}} <i class="fas fa-eye-slash"></i>{{/if}}</div>
                                 <div class="items__column">
                                     {{#if (or (isGM) (not item.system.options.hideCharges))}}{{#if item.system.charges.isEternal}}&infin;{{else}}{{item.system.charges.amount}}{{/if}}{{else}}&quest;{{/if}}{{#if (and (isGM) item.system.options.hideCharges)}} <i class="fas fa-eye-slash"></i>{{/if}}
                                 </div>
-                                <button class="button button--manage item__button item__button--manage" data-action="manage-item"><i class="fas fa-ellipsis"></i></button>
+                                <button type="button" class="button button--manage item__button item__button--manage" data-action="manage-item"><i class="fas fa-ellipsis"></i></button>
                             </li>{{/if}}{{/each}}
                         </ul>
                     </div>
@@ -311,14 +311,14 @@
                     <div class="items__row items__row--header">
                         <span></span>
                         <div class="items__column">{{localize 'UA.Item'}}</div>
-                        <button class="button button--manage items__create-button" data-action="create-item" data-item-type="item"><i class="fas fa-plus"></i></button>
+                        <button type="button" class="button button--manage items__create-button" data-action="create-item" data-item-type="item"><i class="fas fa-plus"></i></button>
                     </div>
                     <div class="items__list-wrapper">
                         <ul class="items__list">{{#each items as |item itemId|}}{{#if (equals item.type 'item')}}
                             <li class="item items__row" data-item-id="{{item._id}}">
-                                <button class="button button--roll item__button item__button--roll item__button--square" data-action="roll" data-roll-label="{{item.name}}" data-roll-target="" title="Functionality coming soon!" disabled><i class="button__icon fas fa-dice-d10"></i></button>{{!-- //FIX --}}
+                                <button type="button" class="button button--roll item__button item__button--roll item__button--square" data-action="roll" data-roll-label="{{item.name}}" data-roll-target="" title="Functionality coming soon!" disabled><i class="button__icon fas fa-dice-d10"></i></button>{{!-- //FIX --}}
                                 <div class="items__column" title="{{stripHTML item.system.effect}}">{{item.name}}{{#if (and (isGM) item.system.options.hideName)}} <i class="fas fa-eye-slash"></i>{{/if}}</div>
-                                <button class="button button--manage item__button item__button--manage" data-action="manage-item"><i class="fas fa-ellipsis"></i></button>
+                                <button type="button" class="button button--manage item__button item__button--manage" data-action="manage-item"><i class="fas fa-ellipsis"></i></button>
                             </li>{{/if}}{{/each}}
                         </ul>
                     </div>
@@ -360,9 +360,9 @@
                     <div class="items__list-wrapper">
                         <ul class="items__list">
                             <li class="items__row option">
-                                <input type="checkbox" id="{{actor.id}}-hide-name" class="checkbox-input option__checkbox" name="system.options.hideName" data-dtype="Boolean" {{checked actor.system.options.hideName}}>
+                                <input type="checkbox" id="{{sheetId}}-hide-name" class="checkbox-input option__checkbox" name="system.options.hideName" {{checked actor.system.options.hideName}}>
                                 <div>
-                                    <label class="option__name" for="{{actor.id}}-hide-name">{{localize 'UA.HideName'}}</label>
+                                    <label class="option__name" for="{{sheetId}}-hide-name">{{localize 'UA.HideName'}}</label>
                                     <p>{{localize 'UA.HideCharacterName_Details'}}</p>
                                 </div>
                             </li>

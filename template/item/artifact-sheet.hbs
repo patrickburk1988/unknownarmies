@@ -3,37 +3,37 @@
         <div class="sheet__basics">
             <figure class="portrait">
                 <img class="portrait__image" data-edit="img" src="{{item.img}}" alt="{{item.name}} portrait">
-                <button class="button button--enlarge portrait__show-image" data-action="show-image"><i class="button__icon fas fa-image"></i></button>
+                <button type="button" class="button button--enlarge portrait__show-image" data-action="show-image"><i class="button__icon fas fa-image"></i></button>
             </figure>
             <section class="sheet__basics-section sheet__basics-section--name">
-                <label class="label" for="{{item.id}}-name">{{localize 'UA.Name'}}:</label>
+                <label class="label" for="{{sheetId}}-name">{{localize 'UA.Name'}}:</label>
                 <div class="sheet__name">
-                    <input type="text" id="{{item.id}}-name" class="text-input text-input--large" name="name" value="{{item.name}}" data-dtype="String" {{disabled (and (not (isGM)) item.system.options.hideName)}} required>{{#if (and (isGM) item.system.options.hideName)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
+                    <input type="text" id="{{sheetId}}-name" class="text-input text-input--large" name="name" value="{{item.name}}" {{disabled (and (not (isGM)) item.system.options.hideName)}} required>{{#if (and (isGM) item.system.options.hideName)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
                 </div>
-                <label class="label" for="{{item.id}}-power">{{localize 'UA.Power'}}:</label>
+                <label class="label" for="{{sheetId}}-power">{{localize 'UA.Power'}}:</label>
                 <div>
                     <div class="select">
-                        <select id="{{item.id}}-power" class="select__inner" {{#if (or (isGM) (not item.system.options.hidePower))}}name="system.power"{{else}}disabled{{/if}}>{{#if (or (isGM) (not item.system.options.hidePower))}}{{selectOptions optionsPower selected=item.system.power localize=true blank=""}}{{else}}<option class="option" selected>&quest;</option>{{selectOptions optionsPower localize=true blank=""}}{{/if}}</select>
+                        <select id="{{sheetId}}-power" class="select__inner" {{#if (or (isGM) (not item.system.options.hidePower))}}name="system.power"{{else}}disabled{{/if}}>{{#if (or (isGM) (not item.system.options.hidePower))}}{{selectOptions optionsPower selected=item.system.power localize=true blank=""}}{{else}}<option class="option" selected>&quest;</option>{{selectOptions optionsPower localize=true blank=""}}{{/if}}</select>
                     </div>{{#if (and (isGM) item.system.options.hidePower)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
                 </div>
                 <span></span>{{#if (or (isGM) (not item.system.options.hideCharges))}}
-                <label class="label" for="{{item.id}}-eternal">{{localize 'UA.Eternal'}}:</label>
+                <label class="label" for="{{sheetId}}-eternal">{{localize 'UA.Eternal'}}:</label>
                 <div>
-                    <input type="checkbox" id="{{item.id}}-eternal" class="checkbox-input" name="system.charges.isEternal" data-dtype="Boolean" {{checked item.system.charges.isEternal}}>{{#if (and (isGM) item.system.options.hideCharges)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
+                    <input type="checkbox" id="{{sheetId}}-eternal" class="checkbox-input" name="system.charges.isEternal" {{checked item.system.charges.isEternal}}>{{#if (and (isGM) item.system.options.hideCharges)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
                 </div>{{else}}
                 <span></span>
                 <span></span>{{/if}}
                 <span></span>
-                <label class="label" for="{{item.id}}-charges">{{localize 'UA.Charges'}}:</label>
+                <label class="label" for="{{sheetId}}-charges">{{localize 'UA.Charges'}}:</label>
                 <div>
-                    {{#if (or item.system.charges.isEternal (and (not (isGM)) item.system.options.hideCharges))}}<input type="text" class="text-input text-input--pseudo-number" value="{{#if (and (not (isGM)) item.system.options.hideCharges)}}&quest;{{else}}&infin;{{/if}}" data-dtype="String" disabled>{{else}}<input type="number" id="{{item.id}}-charges" class="number-input" name="system.charges.amount" value="{{item.system.charges.amount}}" min="0" data-dtype="Number">{{/if}}{{#if (and (isGM) item.system.options.hideCharges)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
+                    {{#if (or item.system.charges.isEternal (and (not (isGM)) item.system.options.hideCharges))}}<input type="text" class="text-input text-input--pseudo-number" value="{{#if (and (not (isGM)) item.system.options.hideCharges)}}&quest;{{else}}&infin;{{/if}}" disabled>{{else}}<input type="number" id="{{sheetId}}-charges" class="number-input" name="system.charges.amount" value="{{item.system.charges.amount}}" min="0">{{/if}}{{#if (and (isGM) item.system.options.hideCharges)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
                 </div>
             </section>
         </div>
         <nav class="sheet__navigation">
-            <button class="button button--navigate" data-tab="main">{{localize 'UA.Main'}}</button>
-            <button class="button button--navigate" data-tab="notes">{{localize 'UA.Notes'}}</button>
-            <button class="button button--navigate" data-tab="options">{{localize 'UA.Options'}}</button>
+            <button type="button" class="button button--navigate" data-tab="main">{{localize 'UA.Main'}}</button>
+            <button type="button" class="button button--navigate" data-tab="notes">{{localize 'UA.Notes'}}</button>
+            <button type="button" class="button button--navigate" data-tab="options">{{localize 'UA.Options'}}</button>
         </nav>
     </header>
     <div class="sheet__body">
@@ -68,23 +68,23 @@
                     <div class="items__list-wrapper">
                         <ul class="items__list">
                             <li class="items__row option">
-                                <input type="checkbox" id="{{item.id}}-hide-name" class="checkbox-input option__checkbox" name="system.options.hideName" data-dtype="Boolean" {{checked item.system.options.hideName}}>
+                                <input type="checkbox" id="{{sheetId}}-hide-name" class="checkbox-input option__checkbox" name="system.options.hideName" {{checked item.system.options.hideName}}>
                                 <div>
-                                    <label class="option__name" for="{{item.id}}-hide-name">{{localize 'UA.HideName'}}</label>
+                                    <label class="option__name" for="{{sheetId}}-hide-name">{{localize 'UA.HideName'}}</label>
                                     <p>{{localize 'UA.HideArtifactName_Details'}}</p>
                                 </div>
                             </li>
                             <li class="items__row option">
-                                <input type="checkbox" id="{{item.id}}-hide-power" class="checkbox-input option__checkbox" name="system.options.hidePower" data-dtype="Boolean" {{checked item.system.options.hidePower}}>
+                                <input type="checkbox" id="{{sheetId}}-hide-power" class="checkbox-input option__checkbox" name="system.options.hidePower" {{checked item.system.options.hidePower}}>
                                 <div>
-                                    <label class="option__name" for="{{item.id}}-hide-power">{{localize 'UA.HidePower'}}</label>
+                                    <label class="option__name" for="{{sheetId}}-hide-power">{{localize 'UA.HidePower'}}</label>
                                     <p>{{localize 'UA.HidePower_Details'}}</p>
                                 </div>
                             </li>
                             <li class="items__row option">
-                                <input type="checkbox" id="{{item.id}}-hide-charges" class="checkbox-input option__checkbox" name="system.options.hideCharges" data-dtype="Boolean" {{checked item.system.options.hideCharges}}>
+                                <input type="checkbox" id="{{sheetId}}-hide-charges" class="checkbox-input option__checkbox" name="system.options.hideCharges" {{checked item.system.options.hideCharges}}>
                                 <div>
-                                    <label class="option__name" for="{{item.id}}-hide-charges">{{localize 'UA.HideCharges'}}</label>
+                                    <label class="option__name" for="{{sheetId}}-hide-charges">{{localize 'UA.HideCharges'}}</label>
                                     <p>{{localize 'UA.HideCharges_Details'}}</p>
                                 </div>
                             </li>

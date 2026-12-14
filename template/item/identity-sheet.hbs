@@ -3,40 +3,40 @@
         <div class="sheet__basics">
             <figure class="portrait">
                 <img class="portrait__image" data-edit="img" src="{{item.img}}" alt="{{item.name}} portrait">
-                <button class="button button--enlarge portrait__show-image" data-action="show-image"><i class="button__icon fas fa-image"></i></button>
+                <button type="button" class="button button--enlarge portrait__show-image" data-action="show-image"><i class="button__icon fas fa-image"></i></button>
             </figure>
             <section class="sheet__basics-section sheet__basics-section--name">
-                <label class="label" for="{{item.id}}-name">{{localize 'UA.Name'}}:</label>
+                <label class="label" for="{{sheetId}}-name">{{localize 'UA.Name'}}:</label>
                 <div class="capsule capsule--identity">
                     <div class="sheet__name">
-                        <input type="text" id="{{item.id}}-name" class="capsule__cell text-input text-input--large" name="name" value="{{item.name}}" data-dtype="String" {{disabled (and (not (isGM)) item.system.options.hideName)}} required>{{#if (and (isGM) item.system.options.hideName)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
+                        <input type="text" id="{{sheetId}}-name" class="capsule__cell text-input text-input--large" name="name" value="{{item.name}}" {{disabled (and (not (isGM)) item.system.options.hideName)}} required>{{#if (and (isGM) item.system.options.hideName)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
                     </div>
                     <div class="capsule__cell number-percentage number-percentage--large">
-                        <input type="number" class="capsule__cell number-input number-input--large" name="system.percentage" value="{{item.system.percentage}}" min="0" max="100" data-dtype="Number">
+                        <input type="number" class="capsule__cell number-input number-input--large" name="system.percentage" value="{{item.system.percentage}}" min="0" max="100">
                         <span class="capsule__cell number-percentage__percentage">%</span>
                     </div>
                 </div>
-                <label class="label" for="{{item.id}}-type">{{localize 'UA.Type'}}:</label>
+                <label class="label" for="{{sheetId}}-type">{{localize 'UA.Type'}}:</label>
                 <div class="select">
-                    <select id="{{item.id}}-type" class="select__inner" name="system.type">{{selectOptions optionsType selected=item.system.type localize=true blank=""}}</select>
+                    <select id="{{sheetId}}-type" class="select__inner" name="system.type">{{selectOptions optionsType selected=item.system.type localize=true blank=""}}</select>
                 </div>
                 <span></span>
                 <span></span>
-                <label class="label" for="{{item.id}}-obsession">{{localize 'UA.Obsession'}}:</label>
-                <input type="checkbox" id="{{item.id}}-obsession" class="checkbox-input" name="system.isObsession" data-dtype="Boolean" {{checked item.system.isObsession}}>
+                <label class="label" for="{{sheetId}}-obsession">{{localize 'UA.Obsession'}}:</label>
+                <input type="checkbox" id="{{sheetId}}-obsession" class="checkbox-input" name="system.isObsession" {{checked item.system.isObsession}}>
                 <span></span>
                 <span></span>
             </section>
             <section class="sheet__basics-section">
-                <button class="button button--roll" data-action="improve" data-roll-label="{{localize (concat 'UA.' item.system.type 'Identity')}} ({{item.name}})" {{disabled (not item.system.hasExperience)}}>{{localize 'UA.Improve'}}</button>
-                <label class="label" for="{{item.id}}-experience">{{localize 'UA.Experience'}}:</label>
-                <input type="checkbox" id="{{item.id}}-experience" class="checkbox-input" name="system.hasExperience" data-dtype="Boolean" {{checked item.system.hasExperience}}>
+                <button type="button" class="button button--roll" data-action="improve" data-roll-label="{{localize (concat 'UA.' item.system.type 'Identity')}} ({{item.name}})" {{disabled (not item.system.hasExperience)}}>{{localize 'UA.Improve'}}</button>
+                <label class="label" for="{{sheetId}}-experience">{{localize 'UA.Experience'}}:</label>
+                <input type="checkbox" id="{{sheetId}}-experience" class="checkbox-input" name="system.hasExperience" {{checked item.system.hasExperience}}>
             </section>
         </div>
         <nav class="sheet__navigation">
-            <button class="button button--navigate" data-tab="main">{{localize 'UA.Main'}}</button>
-            <button class="button button--navigate" data-tab="notes">{{localize 'UA.Notes'}}</button>
-            <button class="button button--navigate" data-tab="options">{{localize 'UA.Options'}}</button>
+            <button type="button" class="button button--navigate" data-tab="main">{{localize 'UA.Main'}}</button>
+            <button type="button" class="button button--navigate" data-tab="notes">{{localize 'UA.Notes'}}</button>
+            <button type="button" class="button button--navigate" data-tab="options">{{localize 'UA.Options'}}</button>
         </nav>
     </header>
     <div class="sheet__body">
@@ -47,14 +47,14 @@
                         <span class="label">{{localize 'UA.OfCourseICan'}}:</span>
                     </div>
                     {{editor enrichedOfCourseICan target="system.mundane.ofCourseICan" engine="prosemirror" button=true class="editor-content--small"}}
-                    <label class="label" for="{{item.id}}-substitutes-for">{{localize 'UA.SubstitutesFor'}}:</label>
+                    <label class="label" for="{{sheetId}}-substitutes-for">{{localize 'UA.SubstitutesFor'}}:</label>
                     <div class="select">
-                        <select id="{{item.id}}-substitutes-for" class="select__inner" name="system.mundane.substitutesFor">{{selectOptions optionsSubstitutesFor selected=item.system.mundane.substitutesFor localize=true sort=true blank=""}}</select>
+                        <select id="{{sheetId}}-substitutes-for" class="select__inner" name="system.mundane.substitutesFor">{{selectOptions optionsSubstitutesFor selected=item.system.mundane.substitutesFor localize=true sort=true blank=""}}</select>
                     </div>
                     <span class="stats-features__details">{{#if item.system.mundane.substitutesFor}}{{localize 'UA.SubstitutesForAbility_Details'}}{{/if}}</span>{{/if}}{{#if (equals item.system.type 'Supernatural')}}
-                    <label class="label" for="{{item.id}}-supernatural-ability">{{localize 'UA.SupernaturalAbility'}}:</label>
+                    <label class="label" for="{{sheetId}}-supernatural-ability">{{localize 'UA.SupernaturalAbility'}}:</label>
                     <div class="select">
-                        <select id="{{item.id}}-supernatural-ability" class="select__inner" name="system.supernatural.ability">{{selectOptions optionsSupernaturalAbility selected=item.system.supernatural.ability localize=true sort=true blank=""}}</select>
+                        <select id="{{sheetId}}-supernatural-ability" class="select__inner" name="system.supernatural.ability">{{selectOptions optionsSupernaturalAbility selected=item.system.supernatural.ability localize=true sort=true blank=""}}</select>
                     </div>
                     <span class="stats-features__details">{{#if item.system.supernatural.ability}}{{#if (includes item.system.supernatural.ability 'Alter')}}{{localize 'UA.AlterPassion_Details'}}{{else}}{{#if (includes item.system.supernatural.ability 'Harm')}}{{localize 'UA.Harm_Details'}}{{else}}{{#if (includes item.system.supernatural.ability 'Information')}}{{localize 'UA.Information_Details'}}{{else}}{{#if (includes item.system.supernatural.ability 'Protection')}}{{localize 'UA.Protection_Details'}}{{else}}{{#if (includes item.system.supernatural.ability 'Terrorize')}}{{localize 'UA.TerrorizeMeter_Details'}}{{else}}{{localize (concat 'UA.' item.system.supernatural.ability '_Details')}}{{/if}}{{/if}}{{/if}}{{/if}}{{/if}}{{/if}}</span>{{/if}}{{#if (equals item.system.type 'Avatar')}}
                     <div class="pseudo-editors__label">
@@ -94,9 +94,9 @@
                         <span class="label">{{localize 'UA.GenerateMajorCharge'}}:</span>
                     </div>
                     {{editor enrichedGenerateMajorCharge target="system.adept.generateCharge.major" engine="prosemirror" button=true class="editor-content--small"}}{{/if}}
-                    {{#each features as |featureValue featureName|}}<label class="label" for="{{../item.id}}-feature-{{featureName}}">{{localize 'UA.Feature'}}:</label>
+                    {{#each features as |featureValue featureName|}}<label class="label" for="{{../sheetId}}-feature-{{featureName}}">{{localize 'UA.Feature'}}:</label>
                     <div class="select">
-                        <select id="{{../item.id}}-feature-{{featureName}}" class="select__inner" name="system.features.{{featureName}}">{{selectOptions ../optionsFeaturesForType selected=featureValue localize=true sort=true blank=""}}</select>
+                        <select id="{{../sheetId}}-feature-{{featureName}}" class="select__inner" name="system.features.{{featureName}}">{{selectOptions ../optionsFeaturesForType selected=featureValue localize=true sort=true blank=""}}</select>
                     </div>
                     <span class="stats-features__details">{{#if featureValue}}{{#if (includes featureValue 'Coerces')}}{{localize 'UA.CoercesMeter_Details'}}{{else}}{{#if (includes featureValue 'Evaluates')}}{{localize 'UA.EvaluatesMeter_Details'}}{{else}}{{#if (includes featureValue 'Reads')}}{{localize 'UA.ReadsObsession/Passion_Details'}}{{else}}{{#if (includes featureValue 'Resists')}}{{localize 'UA.ResistsMeter_Details'}}{{else}}{{#if (includes featureValue 'Substitutes')}}{{localize 'UA.SubstitutesForAbility_Details'}}{{else}}{{localize (concat 'UA.' (replaceAll featureValue ' ' '') '_Details')}}{{/if}}{{/if}}{{/if}}{{/if}}{{/if}}{{/if}}</span>{{/each}}
                 </div>
@@ -127,9 +127,9 @@
                     <div class="items__list-wrapper">
                         <ul class="items__list">
                             <li class="items__row option">
-                                <input type="checkbox" id="{{item.id}}-hide-name" class="checkbox-input option__checkbox" name="system.options.hideName" data-dtype="Boolean" {{checked item.system.options.hideName}}>
+                                <input type="checkbox" id="{{sheetId}}-hide-name" class="checkbox-input option__checkbox" name="system.options.hideName" {{checked item.system.options.hideName}}>
                                 <div>
-                                    <label class="option__name" for="{{item.id}}-hide-name">{{localize 'UA.HideName'}}</label>
+                                    <label class="option__name" for="{{sheetId}}-hide-name">{{localize 'UA.HideName'}}</label>
                                     <p>{{localize 'UA.HideIdentityName_Details'}}</p>
                                 </div>
                             </li>

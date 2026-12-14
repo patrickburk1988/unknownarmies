@@ -104,6 +104,7 @@ export const UABaseSheet = (BaseSheet) => class extends BaseSheet
 
     async getData (options) {
         const data = await super.getData(options);
+        data.sheetId = this.id;
         data.enrichedPublicNotes = await this._enrich(this.object.system.notes.public);
         data.enrichedPrivateNotes = await this._enrich(this.object.system.notes.private);
         return data;

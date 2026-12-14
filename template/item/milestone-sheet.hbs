@@ -3,29 +3,29 @@
         <div class="sheet__basics">
             <figure class="portrait">
                 <img class="portrait__image" data-edit="img" src="{{item.img}}" alt="{{item.name}} portrait">
-                <button class="button button--enlarge portrait__show-image" data-action="show-image"><i class="button__icon fas fa-image"></i></button>
+                <button type="button" class="button button--enlarge portrait__show-image" data-action="show-image"><i class="button__icon fas fa-image"></i></button>
             </figure>
             <section class="sheet__basics-section sheet__basics-section--name">
-                <label class="label" for="{{item.id}}-name">{{localize 'UA.Name'}}:</label>
+                <label class="label" for="{{sheetId}}-name">{{localize 'UA.Name'}}:</label>
                 <div class="capsule capsule--milestone">
                     <div class="sheet__name">
-                        <input type="text" id="{{item.id}}-name" class="capsule__cell text-input text-input--large" name="name" value="{{item.name}}" data-dtype="String" {{disabled (and (not (isGM)) item.system.options.hideName)}} required>{{#if (and (isGM) item.system.options.hideName)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
+                        <input type="text" id="{{sheetId}}-name" class="capsule__cell text-input text-input--large" name="name" value="{{item.name}}" {{disabled (and (not (isGM)) item.system.options.hideName)}} required>{{#if (and (isGM) item.system.options.hideName)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
                     </div>
                     <div class="capsule__cell number-percentage number-percentage--large">
-                        <input type="number" class="capsule__cell number-input number-input--large" name="system.percentage" value="{{item.system.percentage}}" min="-100" max="100" data-dtype="Number">
+                        <input type="number" class="capsule__cell number-input number-input--large" name="system.percentage" value="{{item.system.percentage}}" min="-100" max="100">
                         <span class="capsule__cell number-percentage__percentage">%</span>
                     </div>
                 </div>
             </section>
             <section class="sheet__basics-section sheet__basics-section--vertical">
-                <button class="button button--roll" data-action="roll" data-roll-formula="1d10+5" data-roll-label="{{localize 'UA.Milestone'}} ({{item.name}})">{{localize 'UA.PettyMilestone'}}</button>
-                <button class="button button--roll" data-action="roll" data-roll-formula="2d10+10" data-roll-label="{{localize 'UA.Milestone'}} ({{item.name}})">{{localize 'UA.IntenseMilestone'}}</button>
+                <button type="button" class="button button--roll" data-action="roll" data-roll-formula="1d10+5" data-roll-label="{{localize 'UA.Milestone'}} ({{item.name}})">{{localize 'UA.PettyMilestone'}}</button>
+                <button type="button" class="button button--roll" data-action="roll" data-roll-formula="2d10+10" data-roll-label="{{localize 'UA.Milestone'}} ({{item.name}})">{{localize 'UA.IntenseMilestone'}}</button>
             </section>
         </div>
         <nav class="sheet__navigation">
-            <button class="button button--navigate" data-tab="main">{{localize 'UA.Main'}}</button>
-            <button class="button button--navigate" data-tab="notes">{{localize 'UA.Notes'}}</button>
-            <button class="button button--navigate" data-tab="options">{{localize 'UA.Options'}}</button>
+            <button type="button" class="button button--navigate" data-tab="main">{{localize 'UA.Main'}}</button>
+            <button type="button" class="button button--navigate" data-tab="notes">{{localize 'UA.Notes'}}</button>
+            <button type="button" class="button button--navigate" data-tab="options">{{localize 'UA.Options'}}</button>
         </nav>
     </header>
     <div class="sheet__body">
@@ -56,9 +56,9 @@
                     <div class="items__list-wrapper">
                         <ul class="items__list">
                             <li class="items__row option">
-                                <input type="checkbox" id="{{item.id}}-hide-name" class="checkbox-input option__checkbox" name="system.options.hideName" data-dtype="Boolean" {{checked item.system.options.hideName}}>
+                                <input type="checkbox" id="{{sheetId}}-hide-name" class="checkbox-input option__checkbox" name="system.options.hideName" {{checked item.system.options.hideName}}>
                                 <div>
-                                    <label class="option__name" for="{{item.id}}-hide-name">{{localize 'UA.HideName'}}</label>
+                                    <label class="option__name" for="{{sheetId}}-hide-name">{{localize 'UA.HideName'}}</label>
                                     <p>{{localize 'UA.HideMilestoneName_Details'}}</p>
                                 </div>
                             </li>

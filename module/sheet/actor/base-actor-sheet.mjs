@@ -163,7 +163,7 @@ export class UABaseActorSheet extends UABaseSheet(foundry.appv1.sheets.ActorShee
         let modifier = false;
         await Dialog.confirm({
             content: `<p>${game.i18n.localize("UA.ShiftRoll_Details")}:</p>
-            <input type="number" value="0" min="-100" max="100" step="10" data-dtype="Number" style="max-width: 80px; text-align: center">%`, //FIX
+            <input type="number" value="0" min="-100" max="100" step="10" style="max-width: 80px; text-align: center">%`, //FIX
             title: game.i18n.localize("UA.ShiftRoll"),
             yes: html => {
                 modifier = html.find("input")[0].value;

@@ -23,6 +23,7 @@ const hiddenTypes = new Set([
     "identity",
     "milestone"
 ]);
+const systemString = "unknownarmies";
 
 Hooks.once("init", function() {
     console.log("Unknown Armies | Rebooting the universe.");
@@ -33,7 +34,7 @@ Hooks.once("init", function() {
 });
 
 Hooks.once("ready", async function() {
-    applyTheme(game.settings.get("unknownarmies", "Sheet&UITheme"));
+    applyTheme(game.settings.get(systemString, "Sheet&UITheme"));
     document.documentElement.style.setProperty("--ua-SCROLLBAR-WIDTH", `${UAUtils.scrollbarWidth}px`);
     //MAYBE Re-implement the chat control icon using renderChatInput?
     // const chatControlIcon = document.querySelector(".chat-control-icon i");
@@ -169,7 +170,7 @@ function registerHandlebarsHelpers() {
         return string.replaceAll(pattern, replacement);
     });
     Handlebars.registerHelper("setting", function (key) {
-        return game.settings.get("unknownarmies", key);
+        return game.settings.get(systemString, key);
     });
     Handlebars.registerHelper("shockGaugeSchema", function (meter, key) {
         return UACharacterData.shockGaugeSchema[meter][key];
@@ -185,7 +186,7 @@ function registerHandlebarsHelpers() {
 }
 
 function registerSettings() {
-    // game.settings.register("unknownarmies", "", {
+    // game.settings.register(systemString, "", {
     //     choices: {},
     //     config: true,
     //     default: false,
@@ -197,7 +198,7 @@ function registerSettings() {
     //     scope: "world",
     //     type: Number|String|Boolean|Object|DataModel|DataField
     // });
-    game.settings.register("unknownarmies", "Sheet&UITheme", {
+    game.settings.register(systemString, "Sheet&UITheme", {
         choices: {
             1: game.i18n.localize("UA.BonTonBlue"),
             2: game.i18n.localize("UA.GodwalkerGreen"),
@@ -213,7 +214,7 @@ function registerSettings() {
         scope: "world", //MAYBE
         type: Number
     });
-    game.settings.register("unknownarmies", "ArtifactsDefaultChargeVisibility", {
+    game.settings.register(systemString, "ArtifactsDefaultChargeVisibility", {
         choices: {
             1: game.i18n.localize("UA.Visible"),
             2: game.i18n.localize("UA.Hidden"),
@@ -226,7 +227,7 @@ function registerSettings() {
         scope: "world",
         type: Number
     });
-    game.settings.register("unknownarmies", "IdentitiesAllowMM&YFeatures", {
+    game.settings.register(systemString, "IdentitiesAllowMM&YFeatures", {
         config: true,
         default: false, //MAYBE
         hint: "UA.IdentitiesAllowMM&YFeatures_Hint",
@@ -235,7 +236,7 @@ function registerSettings() {
         scope: "world",
         type: Boolean
     });
-    game.settings.register("unknownarmies", "IdentitiesButtonStyle", {
+    game.settings.register(systemString, "IdentitiesButtonStyle", {
         choices: {
             1: game.i18n.localize("UA.IdentityName"),
             2: game.i18n.localize("UA.Die")
@@ -248,7 +249,7 @@ function registerSettings() {
         scope: "client", //MAYBE
         type: Number
     });
-    game.settings.register("unknownarmies", "IdentitiesSelectFeatureWhenRolling", {
+    game.settings.register(systemString, "IdentitiesSelectFeatureWhenRolling", {
         choices: {
             1: game.i18n.localize("UA.Disabled"),
             2: game.i18n.localize("UA.Dialog"),
@@ -262,7 +263,7 @@ function registerSettings() {
         scope: "client", //MAYBE
         type: Number
     });
-    game.settings.register("unknownarmies", "SystemVersion", {
+    game.settings.register(systemString, "SystemVersion", {
         config: false,
         default: "0", //MAYBE
         scope: "world",
@@ -271,64 +272,30 @@ function registerSettings() {
 }
 
 function registerSheets() {
+    const { Actors, Items } = foundry.documents.collections;
     CONFIG.Actor.documentClass = UAActor;
     CONFIG.Item.documentClass = UAItem;
-    foundry.documents.collections.Actors.unregisterSheet("core", foundry.appv1.sheets.ActorSheet);
-    foundry.documents.collections.Items.unregisterSheet("core", foundry.appv1.sheets.ItemSheet);
-    foundry.documents.collections.Items.registerSheet("unknownarmies", UAArtifactSheet, {
-        label: "UA.ArtifactSheet",
-        makeDefault: true,
-        types: [
-            "artifact"
-        ]
+    Actors.unregisterSheet("core", foundry.appv1.sheets.ActorSheet);
+    Items.unregisterSheet("core", foundry.appv1.sheets.ItemSheet);
+    registerSheets(Actors, {
+        cabal: UACabalSheet,
+        character: UACharacterSheet
     });
-    foundry.documents.collections.Actors.registerSheet("unknownarmies", UACabalSheet, {
-        label: "UA.CabalSheet",
-        makeDefault: true,
-        types: [
-            "cabal"
-        ]
+    registerSheets(Items, {
+        artifact: UAArtifactSheet,
+        identity: UAIdentitySheet,
+        item: UAItemSheet,
+        milestone: UAMilestoneSheet,
+        ritual: UARitualSheet,
+        spell: UASpellSheet
     });
-    foundry.documents.collections.Actors.registerSheet("unknownarmies", UACharacterSheet, {
-        label: "UA.CharacterSheet",
-        makeDefault: true,
-        types: [
-            "character"
-        ]
-    });
-    foundry.documents.collections.Items.registerSheet("unknownarmies", UAIdentitySheet, {
-        label: "UA.IdentitySheet",
-        makeDefault: true,
-        types: [
-            "identity"
-        ]
-    });
-    foundry.documents.collections.Items.registerSheet("unknownarmies", UAItemSheet, {
-        label: "UA.ItemSheet",
-        makeDefault: true,
-        types: [
-            "item"
-        ]
-    });
-    foundry.documents.collections.Items.registerSheet("unknownarmies", UAMilestoneSheet, {
-        label: "UA.MilestoneSheet",
-        makeDefault: true,
-        types: [
-            "milestone"
-        ]
-    });
-    foundry.documents.collections.Items.registerSheet("unknownarmies", UARitualSheet, {
-        label: "UA.RitualSheet",
-        makeDefault: true,
-        types: [
-            "ritual"
-        ]
-    });
-    foundry.documents.collections.Items.registerSheet("unknownarmies", UASpellSheet, {
-        label: "UA.SpellSheet",
-        makeDefault: true,
-        types: [
-            "spell"
-        ]
-    });
+    function registerSheets (collection, sheets) {
+        for (const [type, sheet] of Object.entries(sheets)) {
+            collection.registerSheet(systemString, sheet, {
+                label: `UA.${sheet.name.slice(2)}`,
+                makeDefault: true,
+                types: [type]
+            });
+        }
+    }
 }
