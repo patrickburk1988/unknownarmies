@@ -1,33 +1,31 @@
 <form class="sheet__form {{cssClass}}">
     <header class="sheet__header">
-        <div class="sheet__basics">
-            <figure class="portrait">
-                <img class="portrait__image" data-edit="img" src="{{item.img}}" alt="{{item.name}} portrait">
-                <button type="button" class="button button--enlarge portrait__show-image" data-action="show-image"><i class="button__icon fas fa-image"></i></button>
-            </figure>
-            <section class="sheet__basics-section sheet__basics-section--name">
-                <label class="label" for="{{sheetId}}-name">{{localize 'UA.Name'}}:</label>
-                <div class="sheet__name">
-                    <input type="text" id="{{sheetId}}-name" class="text-input text-input--large" name="name" value="{{item.name}}" {{disabled (and (not (isGM)) item.system.options.hideName)}} required>{{#if (and (isGM) item.system.options.hideName)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
+        <figure class="portrait">
+            <img class="portrait__image" data-edit="img" src="{{item.img}}" alt="{{item.name}} portrait">
+            <button type="button" class="button button--enlarge portrait__show-image" data-action="show-image"><i class="button__icon fas fa-image"></i></button>
+        </figure>
+        <section class="sheet__header-section sheet__header-section--primary">
+            <label class="label" for="{{sheetId}}-name">{{localize 'UA.Name'}}:</label>
+            <div class="sheet__name">
+                <input type="text" id="{{sheetId}}-name" class="text-input text-input--large" name="name" value="{{item.name}}" {{disabled (and (not (isGM)) item.system.options.hideName)}} required>{{#if (and (isGM) item.system.options.hideName)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
+            </div>
+            <label class="label" for="{{sheetId}}-school">{{localize 'UA.School'}}:</label>
+            <input type="text" id="{{sheetId}}-school" class="text-input" name="system.school" value="{{item.system.school}}">
+            <span></span> 
+            <label class="label" for="{{sheetId}}-cost">{{localize 'UA.Cost'}}:</label>
+            <div class="capsule capsule--spell-cost">
+                <input type="number" id="{{sheetId}}-cost" class="capsule__cell number-input" name="system.cost.amount" value="{{item.system.cost.amount}}" min="0">
+                <div class="capsule__cell select">
+                    <select class="select__inner" name="system.cost.type">{{selectOptions optionsCostType selected=item.system.cost.type localize=true blank=""}}</select>
                 </div>
-                <label class="label" for="{{sheetId}}-school">{{localize 'UA.School'}}:</label>
-                <input type="text" id="{{sheetId}}-school" class="text-input" name="system.school" value="{{item.system.school}}">
-                <span></span> 
-                <label class="label" for="{{sheetId}}-cost">{{localize 'UA.Cost'}}:</label>
-                <div class="capsule capsule--spell-cost">
-                    <input type="number" id="{{sheetId}}-cost" class="capsule__cell number-input" name="system.cost.amount" value="{{item.system.cost.amount}}" min="0">
-                    <div class="capsule__cell select">
-                        <select class="select__inner" name="system.cost.type">{{selectOptions optionsCostType selected=item.system.cost.type localize=true blank=""}}</select>
-                    </div>
-                </div>
-            </section>
-        </div>
-        <nav class="sheet__navigation">
-            <button type="button" class="button button--navigate" data-tab="main">{{localize 'UA.Main'}}</button>
-            <button type="button" class="button button--navigate" data-tab="notes">{{localize 'UA.Notes'}}</button>
-            <button type="button" class="button button--navigate" data-tab="options">{{localize 'UA.Options'}}</button>
-        </nav>
+            </div>
+        </section>
     </header>
+    <nav class="sheet__navigation">
+        <button type="button" class="button button--navigate" data-tab="main">{{localize 'UA.Main'}}</button>
+        <button type="button" class="button button--navigate" data-tab="notes">{{localize 'UA.Notes'}}</button>
+        <button type="button" class="button button--navigate" data-tab="options">{{localize 'UA.Options'}}</button>
+    </nav>
     <div class="sheet__body">
         <div class="tab" data-tab="main">
             <section class="tab__section tab__section--editor">

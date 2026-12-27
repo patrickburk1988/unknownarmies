@@ -1,44 +1,39 @@
 <form class="sheet__form {{cssClass}}">
     <header class="sheet__header">
-        <div class="sheet__basics">
-            <figure class="portrait">
-                <img class="portrait__image" data-edit="img" src="{{item.img}}" alt="{{item.name}} portrait">
-                <button type="button" class="button button--enlarge portrait__show-image" data-action="show-image"><i class="button__icon fas fa-image"></i></button>
-            </figure>
-            <section class="sheet__basics-section sheet__basics-section--name">
-                <label class="label" for="{{sheetId}}-name">{{localize 'UA.Name'}}:</label>
-                <div class="capsule capsule--identity">
-                    <div class="sheet__name">
-                        <input type="text" id="{{sheetId}}-name" class="capsule__cell text-input text-input--large" name="name" value="{{item.name}}" {{disabled (and (not (isGM)) item.system.options.hideName)}} required>{{#if (and (isGM) item.system.options.hideName)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
-                    </div>
-                    <div class="capsule__cell number-percentage number-percentage--large">
-                        <input type="number" class="capsule__cell number-input number-input--large" name="system.percentage" value="{{item.system.percentage}}" min="0" max="100">
-                        <span class="capsule__cell number-percentage__percentage">%</span>
-                    </div>
+        <figure class="portrait">
+            <img class="portrait__image" data-edit="img" src="{{item.img}}" alt="{{item.name}} portrait">
+            <button type="button" class="button button--enlarge portrait__show-image" data-action="show-image"><i class="button__icon fas fa-image"></i></button>
+        </figure>
+        <section class="sheet__header-section sheet__header-section--primary">
+            <label class="label" for="{{sheetId}}-name">{{localize 'UA.Name'}}:</label>
+            <div class="capsule capsule--identity">
+                <div class="sheet__name">
+                    <input type="text" id="{{sheetId}}-name" class="capsule__cell text-input text-input--large" name="name" value="{{item.name}}" {{disabled (and (not (isGM)) item.system.options.hideName)}} required>{{#if (and (isGM) item.system.options.hideName)}}<span class="hidden-indicator"><i class="fas fa-eye-slash"></i></span>{{/if}}
                 </div>
-                <label class="label" for="{{sheetId}}-type">{{localize 'UA.Type'}}:</label>
-                <div class="select">
-                    <select id="{{sheetId}}-type" class="select__inner" name="system.type">{{selectOptions optionsType selected=item.system.type localize=true blank=""}}</select>
+                <div class="capsule__cell number-percentage number-percentage--large">
+                    <input type="number" class="capsule__cell number-input number-input--large" name="system.percentage" value="{{item.system.percentage}}" min="0" max="100">
+                    <span class="capsule__cell number-percentage__percentage">%</span>
                 </div>
-                <span></span>
-                <span></span>
-                <label class="label" for="{{sheetId}}-obsession">{{localize 'UA.Obsession'}}:</label>
-                <input type="checkbox" id="{{sheetId}}-obsession" class="checkbox-input" name="system.isObsession" {{checked item.system.isObsession}}>
-                <span></span>
-                <span></span>
-            </section>
-            <section class="sheet__basics-section">
-                <button type="button" class="button button--roll" data-action="improve" data-roll-label="{{localize (concat 'UA.' item.system.type 'Identity')}} ({{item.name}})" {{disabled (not item.system.hasExperience)}}>{{localize 'UA.Improve'}}</button>
-                <label class="label" for="{{sheetId}}-experience">{{localize 'UA.Experience'}}:</label>
-                <input type="checkbox" id="{{sheetId}}-experience" class="checkbox-input" name="system.hasExperience" {{checked item.system.hasExperience}}>
-            </section>
-        </div>
-        <nav class="sheet__navigation">
-            <button type="button" class="button button--navigate" data-tab="main">{{localize 'UA.Main'}}</button>
-            <button type="button" class="button button--navigate" data-tab="notes">{{localize 'UA.Notes'}}</button>
-            <button type="button" class="button button--navigate" data-tab="options">{{localize 'UA.Options'}}</button>
-        </nav>
+            </div>
+            <label class="label" for="{{sheetId}}-type">{{localize 'UA.Type'}}:</label>
+            <div class="select">
+                <select id="{{sheetId}}-type" class="select__inner" name="system.type">{{selectOptions optionsType selected=item.system.type localize=true blank=""}}</select>
+            </div>
+            <span></span>
+            <label class="label" for="{{sheetId}}-obsession">{{localize 'UA.Obsession'}}:</label>
+            <input type="checkbox" id="{{sheetId}}-obsession" class="checkbox-input" name="system.isObsession" {{checked item.system.isObsession}}>
+        </section>
+        <section class="sheet__header-section">
+            <button type="button" class="button button--roll" data-action="improve" data-roll-label="{{localize (concat 'UA.' item.system.type 'Identity')}} ({{item.name}})" {{disabled (not item.system.hasExperience)}}>{{localize 'UA.Improve'}}</button>
+            <label class="label" for="{{sheetId}}-experience">{{localize 'UA.Experience'}}:</label>
+            <input type="checkbox" id="{{sheetId}}-experience" class="checkbox-input" name="system.hasExperience" {{checked item.system.hasExperience}}>
+        </section>
     </header>
+    <nav class="sheet__navigation">
+        <button type="button" class="button button--navigate" data-tab="main">{{localize 'UA.Main'}}</button>
+        <button type="button" class="button button--navigate" data-tab="notes">{{localize 'UA.Notes'}}</button>
+        <button type="button" class="button button--navigate" data-tab="options">{{localize 'UA.Options'}}</button>
+    </nav>
     <div class="sheet__body">
         <div class="tab{{#if item.system.type}} tab--short-first-row{{/if}}" data-tab="main">{{#if item.system.type}}
             <section class="tab__section tab__section--headerless">
