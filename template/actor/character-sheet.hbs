@@ -41,9 +41,9 @@
         </section>
         <section class="sheet__header-section{{#if (not (isGM))}} sheet__header-section--vertical{{/if}}">
             <label class="label{{#if (not (isGM))}} label--centered{{/if}}" for="{{sheetId}}-wound-threshold">{{localize 'UA.WoundThreshold'}}:</label>
-            <input type="number" id="{{sheetId}}-wound-threshold" class="number-input{{#if (not (isGM))}} number-input--large{{/if}}" name="system.wounds.threshold" value="{{actor.system.wounds.threshold}}" min="0">{{#if (isGM)}}
+            <input type="number" id="{{sheetId}}-wound-threshold" class="number-input{{#if (not (isGM))}} number-input--large{{/if}}" name="system.wounds.max" value="{{actor.system.wounds.max}}" min="0">{{#if (isGM)}}
             <label class="label" for="{{sheetId}}-wounds-suffered">{{localize 'UA.Wounds'}}:</label>
-            <input type="number" id="{{sheetId}}-wounds-suffered" class="number-input" name="system.wounds.suffered" value="{{actor.system.wounds.suffered}}" min="0" max="{{actor.system.wounds.threshold}}">{{/if}}
+            <input type="number" id="{{sheetId}}-wounds-suffered" class="number-input" name="system.wounds.value" value="{{actor.system.wounds.value}}" min="0" max="{{actor.system.wounds.max}}">{{/if}}
         </section>
     </header>
     <nav class="sheet__navigation">
@@ -272,8 +272,8 @@
             <section class="tab__section tab__section--wide">
                 <h2 class="heading">{{localize 'UA.Charges'}}:</h2>
                 <div class="charges">
-                    {{#each actor.system.charges as |chargeValue chargeName|}}{{#if (or (equals chargeName 'significant') (equals chargeName 'major'))}}
-                    <span></span>{{/if}}
+                    {{#each actor.system.charges as |chargeValue chargeName|}}{{#unless @first}}
+                    <span></span>{{/unless}}
                     <label class="label" for="{{../sheetId}}-{{chargeName}}-charges">{{localize (concat 'UA.' (capitalize chargeName) 'Charges')}}:</label>
                     <input type="number" id="{{../sheetId}}-{{chargeName}}-charges" class="number-input number-input--large" name="system.charges.{{chargeName}}" value="{{chargeValue}}" min="0">{{/each}}
                 </div>

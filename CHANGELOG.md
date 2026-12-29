@@ -1,6 +1,7 @@
 ## v1.4.8
 
 - Tweaked sheet backgrounds and accent colors.
+- Changed `wounds.suffered/threshold` to `wounds.value/max` (existing tokens may need reconfiguring).
 
 ## v1.4.7
 

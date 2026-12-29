@@ -427,10 +427,8 @@ body{
 }
 .sheet .charges{
     grid-template-columns:repeat(2, auto auto 10px) auto auto;
-    margin:0 auto;
+    justify-self:center;
     padding:10px;
-    width:-moz-min-content;
-    width:min-content;
 }
 .sheet .checkbox-input{
     --ua-CHECKBOX-OPACITY:0;

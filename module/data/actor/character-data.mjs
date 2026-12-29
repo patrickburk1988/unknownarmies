@@ -175,22 +175,35 @@ export class UACharacterData extends foundry.abstract.TypeDataModel
             }),
             wounds: new SchemaField({
                 //FORNOW hint?: string; label?: string; validate?: DataFieldValidator; validationError?: string;
-                suffered: new NumberField({
-                    //FORNOW hint?: string; label?: string; placeholder?: string; validate?: DataFieldValidator; validationError?: string; gmOnly?: boolean; 
-                    initial: 0,
+                max: new NumberField({
+                    //FORNOW hint?: string; label?: string; placeholder?: string; validate?: DataFieldValidator; validationError?: string; max?: number; 
+                    initial: 50,
                     integer: true,
                     min: 0,
                     nullable: false
                 }),
-                threshold: new NumberField({
-                    //FORNOW hint?: string; label?: string; placeholder?: string; validate?: DataFieldValidator; validationError?: string; max?: number; 
-                    initial: 50,
+                value: new NumberField({
+                    //FORNOW hint?: string; label?: string; placeholder?: string; validate?: DataFieldValidator; validationError?: string; gmOnly?: boolean; 
+                    initial: 0,
                     integer: true,
                     min: 0,
                     nullable: false
                 })
             })
         };
+    }
+
+    static migrateData (source) {
+        const wounds = source.wounds;
+        if (wounds?.suffered !== undefined) {
+            wounds.value ??= wounds.suffered;
+            delete wounds.suffered;
+        }
+        if (wounds?.threshold !== undefined) {
+            wounds.max ??= wounds.threshold;
+            delete wounds.threshold;
+        }
+        return super.migrateData(source);
     }
 
     prepareDerivedData() {
@@ -216,8 +229,8 @@ export class UACharacterData extends foundry.abstract.TypeDataModel
             this.abilities[UACharacterData.shockGaugeSchema[shockMeterKey]["downbeatAbility"]] = 15 + hardenedNotchesx5;
         }
         this.isBurnedOut = totalHardenedNotches >= UACharacterData.burnedOutThreshold;
-        const suffered = this.wounds.suffered;
-        const woundsRatio = suffered === 0 ? 0 : suffered / this.wounds.threshold;
+        const suffered = this.wounds.value;
+        const woundsRatio = suffered === 0 ? 0 : suffered / this.wounds.max;
         this.isDead = woundsRatio >= 1;
         this.wounds.severity = UACharacterData.woundSeverities.find(severity => woundsRatio >= severity.ratio)?.label ?? "";
     }

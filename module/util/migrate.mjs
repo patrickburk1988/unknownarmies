@@ -65,8 +65,29 @@ async function migrateTokens (failures) {
             if (token.actorLink || !token.actor) { // Excludes linked and orphan tokens.
                 continue;
             }
+            const changes = {};
+            const wounds = token.delta._source.system?.wounds ?? {};
+            if (wounds.suffered !== undefined && wounds.value === undefined) {
+                changes.value = wounds.suffered;
+            }
+            if (wounds.threshold !== undefined && wounds.max === undefined) {
+                changes.max = wounds.threshold;
+            }
+            if (!foundry.utils.isEmpty(changes)) {
+                try {
+                    await token.actor.update({
+                        system: {
+                            wounds: changes
+                        }
+                    }, {
+                        diff: false
+                    });
+                } catch (error) {
+                    failures.push(error);
+                    console.error(`Unknown Armies | Failed to migrate token: ${token.uuid}`, error); //HACK
+                }
+            }
             await migrateItems(token.actor.items.filter(item => token.delta.items.manages(item.id)), failures); // Excludes items that are unchanged from the original actor.
-            //TODO Account for changes to actor data key names (e.g. wounds.suffered => wounds.taken).
         }
     }
 }
