@@ -2,6 +2,7 @@
 
 - Tweaked sheet backgrounds and accent colors.
 - Changed `wounds.suffered/threshold` to `wounds.value/max` (existing tokens may need reconfiguring).
+- Fixed wound severity saving as an un-localized string.
 
 ## v1.4.7
 

@@ -16,7 +16,7 @@
     </div> --}}
     {{!-- //FIX ABOVE --}}
     <div class="statuses tag-bar">{{#if actor.system.isBurnedOut}}
-        <span class="tag-bar__tag">{{localize 'UA.BurnedOut'}}</span>{{/if}}{{#if actor.system.wounds.severity}}<span class="tag-bar__tag">{{localize actor.system.wounds.severity}}</span>{{/if}}
+        <span class="tag-bar__tag">{{localize 'UA.BurnedOut'}}</span>{{/if}}{{#if actor.system.wounds.severity}}<span class="tag-bar__tag">{{actor.system.wounds.severity}}</span>{{/if}}
     </div>
     <header class="sheet__header">
         <figure class="portrait">

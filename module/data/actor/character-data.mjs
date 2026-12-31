@@ -232,6 +232,7 @@ export class UACharacterData extends foundry.abstract.TypeDataModel
         const suffered = this.wounds.value;
         const woundsRatio = suffered === 0 ? 0 : suffered / this.wounds.max;
         this.isDead = woundsRatio >= 1;
-        this.wounds.severity = UACharacterData.woundSeverities.find(severity => woundsRatio >= severity.ratio)?.label ?? "";
+        const severity = UACharacterData.woundSeverities.find(severity => woundsRatio >= severity.ratio);
+        this.wounds.severity = severity ? game.i18n.localize(severity.label) : "";
     }
 }
